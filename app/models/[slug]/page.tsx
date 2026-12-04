@@ -1,0 +1,27 @@
+import { notFound } from "next/navigation";
+import ExplodedViewer from "@/components/ExplodedViewer";
+import { getModel, listModels } from "@/lib/data";
+
+export async function generateStaticParams() {
+  const models = await listModels();
+  return models.map((m) => ({ slug: m.slug }));
+}
+
+export default async function ModelPage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const model = await getModel(slug);
+  if (!model) notFound();
+
+  return (
+    <main>
+      <h1>
+        {model.brand} {model.series} {model.modelCode}
+      </h1>
+      <p className="notice">
+        Mô hình minh họa, chưa phải bản vẽ kỹ thuật. Thông tin gắn nhãn &ldquo;Chưa xác minh&rdquo; có thể
+        sai hoặc thiếu. Tự mở máy có thể ảnh hưởng bảo hành.
+      </p>
+      <ExplodedViewer components={model.components} />
+    </main>
+  );
+}
