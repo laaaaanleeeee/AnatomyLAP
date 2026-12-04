@@ -1,0 +1,13 @@
+node_modules
+.next
+out
+.env*.local
+.DS_Store
+*.tsbuildinfo
+next-env.d.ts
+# File nguồn Blender nặng: lưu riêng (Git LFS hoặc ngoài repo)
+*.blend1
+
+
+/docs
+/data
