@@ -1,80 +1,140 @@
+/*
+ * CSS toàn cục: chỉ chứa biến (design token), reset và kiểu chữ cơ bản.
+ * Kiểu của từng component nằm trong file *.module.css cạnh component đó.
+ */
+
 :root {
+  color-scheme: light dark;
+
+  /* Màu nền tảng */
   --paper: #f2f3ef;
+  --surface: #fbfbf9;
   --ink: #1b2a2f;
   --ink-soft: #4d5f65;
   --line: #c9d1cc;
   --accent: #0f6b7a;
   --warn: #b4521e;
-  --ok: #2f6b3a;
+
+  /*
+   * Nhãn độ tin cậy (SPEC mục 4). Mỗi nhãn có màu chữ (-fg) và màu nền nhạt (-bg).
+   * -fg đạt tương phản ≥ 4.5:1 trên cả -bg và --paper (kiểm tra trong lib/tokens.test.ts).
+   */
+  --conf-verified-fg: #1f6b35;
+  --conf-verified-bg: #dcefe0;
+  --conf-vendor-fg: #1d5a9e;
+  --conf-vendor-bg: #dde8f6;
+  --conf-reference-fg: #6a3d9a;
+  --conf-reference-bg: #ece2f6;
+  --conf-unverified-fg: #9a4510;
+  --conf-unverified-bg: #fbe6d6;
+
+  /* Trạng thái tương thích: lắp được / có lưu ý / không lắp được / chưa đủ dữ liệu */
+  --compat-compatible-fg: #1f6b35;
+  --compat-compatible-bg: #dcefe0;
+  --compat-caution-fg: #7a5000;
+  --compat-caution-bg: #fbefcc;
+  --compat-incompatible-fg: #b0212b;
+  --compat-incompatible-bg: #f9dfe0;
+  --compat-unknown-fg: #4d5a60;
+  --compat-unknown-bg: #e6e9ea;
+
+  /* Khoảng cách (bội số 4px) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* Kiểu chữ */
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Code", "SF Mono", Consolas, monospace;
+  --text-xs: 0.8rem;
+  --text-sm: 0.9rem;
+  --text-md: 1rem;
+  --text-lg: 1.15rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.9rem;
+  --leading: 1.55;
+
+  /* Hình khối */
   --radius: 6px;
+  --radius-pill: 999px;
+  --content-width: 1100px;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
     --paper: #12191c;
+    --surface: #182125;
     --ink: #e6ece9;
     --ink-soft: #9db0b5;
     --line: #2b3a3f;
     --accent: #4fb3c4;
     --warn: #e08a5a;
-    --ok: #7fc08a;
+
+    --conf-verified-fg: #7fd393;
+    --conf-verified-bg: #183a24;
+    --conf-vendor-fg: #8cb8f0;
+    --conf-vendor-bg: #172c46;
+    --conf-reference-fg: #c4a3ec;
+    --conf-reference-bg: #2e2142;
+    --conf-unverified-fg: #f0a370;
+    --conf-unverified-bg: #43260f;
+
+    --compat-compatible-fg: #7fd393;
+    --compat-compatible-bg: #183a24;
+    --compat-caution-fg: #f0c75e;
+    --compat-caution-bg: #3d3110;
+    --compat-incompatible-fg: #f2858b;
+    --compat-incompatible-bg: #46181c;
+    --compat-unknown-fg: #b3c0c5;
+    --compat-unknown-bg: #263136;
   }
 }
 
-* { box-sizing: border-box; }
-html, body { margin: 0; padding: 0; }
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
 
 body {
   background: var(--paper);
   color: var(--ink);
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  line-height: 1.55;
+  font-family: var(--font-sans);
+  line-height: var(--leading);
 }
 
-a { color: var(--accent); }
-a:focus-visible, input:focus-visible, button:focus-visible {
+h1 {
+  font-size: var(--text-2xl);
+  line-height: 1.2;
+  margin: 0 0 var(--space-2);
+}
+
+a {
+  color: var(--accent);
+}
+
+a:focus-visible,
+input:focus-visible,
+button:focus-visible,
+select:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
 
-.shell { max-width: 1100px; margin: 0 auto; padding: 24px 20px 64px; }
-.site-header { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; padding-bottom: 16px; border-bottom: 1px solid var(--line); margin-bottom: 32px; }
-.site-title { font-size: 1.25rem; font-weight: 700; text-decoration: none; color: var(--ink); }
-.site-note { color: var(--ink-soft); font-size: 0.9rem; margin: 0; }
-
-h1 { font-size: 1.9rem; line-height: 1.2; margin: 0 0 8px; }
-.lede { color: var(--ink-soft); max-width: 60ch; margin: 0 0 28px; }
-
-.model-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
-.model-list a { display: block; padding: 16px; border: 1px solid var(--line); border-radius: var(--radius); text-decoration: none; color: var(--ink); }
-.model-list a:hover { border-color: var(--accent); }
-.model-list small { display: block; color: var(--ink-soft); }
-
-.notice { border-left: 3px solid var(--warn); padding: 8px 12px; margin: 0 0 20px; color: var(--ink-soft); font-size: 0.92rem; max-width: 70ch; }
-
-.viewer { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 16px; align-items: start; }
-.viewer-stage { position: relative; height: 520px; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: color-mix(in srgb, var(--paper) 90%, var(--accent) 10%); }
-.explode-control { position: absolute; left: 12px; right: 12px; bottom: 10px; display: flex; gap: 12px; align-items: center; font-size: 0.9rem; color: var(--ink-soft); }
-.explode-control input { flex: 1; }
-
-.panel { border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; }
-.panel h2 { margin: 0 0 8px; font-size: 1.15rem; }
-.panel-empty { color: var(--ink-soft); margin: 0; }
-.panel-hint, .panel-note { color: var(--ink-soft); font-size: 0.88rem; margin: 6px 0 12px; }
-.badge { display: inline-block; margin: 0; padding: 2px 8px; border-radius: 999px; font-size: 0.8rem; border: 1px solid currentColor; }
-.badge-verified, .badge-vendor { color: var(--ok); }
-.badge-reference { color: var(--accent); }
-.badge-unverified { color: var(--warn); }
-.specs { margin: 0; }
-.specs dt { font-size: 0.8rem; color: var(--ink-soft); }
-.specs dd { margin: 0 0 10px; }
-.links { padding-left: 18px; margin: 8px 0 0; }
-
-@media (max-width: 800px) {
-  .viewer { grid-template-columns: 1fr; }
-  .viewer-stage { height: 380px; }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  * { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
+  * {
+    scroll-behavior: auto !important;
+    transition: none !important;
+    animation: none !important;
+  }
 }

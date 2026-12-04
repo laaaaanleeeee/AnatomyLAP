@@ -1,0 +1,200 @@
+{
+  "slug": "msi-katana-gf66-11uc",
+  "brand": "MSI",
+  "series": "Katana GF66",
+  "modelCode": "11UC",
+  "releaseYear": null,
+  "warrantyNotes": {
+    "text": "Chưa có dữ liệu. Cần kiểm tra chính sách bảo hành khi tự mở máy tại Việt Nam.",
+    "confidence": "unverified",
+    "sourceIds": []
+  },
+  "components": [
+    {
+      "id": "back-cover",
+      "type": "back-cover",
+      "name": "Nắp lưng",
+      "node3D": "back_cover",
+      "layerOrder": 5,
+      "placeholderSize": [
+        3.6,
+        0.08,
+        2.4
+      ],
+      "placeholderPosition": [
+        0,
+        0
+      ],
+      "upgradable": "unknown",
+      "specs": {},
+      "confidence": "unverified",
+      "sourceIds": [],
+      "referenceLinks": []
+    },
+    {
+      "id": "battery",
+      "type": "battery",
+      "name": "Pin",
+      "node3D": "battery",
+      "layerOrder": 2,
+      "placeholderSize": [
+        2.4,
+        0.12,
+        0.8
+      ],
+      "placeholderPosition": [
+        0,
+        0.7
+      ],
+      "upgradable": "unknown",
+      "specs": {
+        "capacityWh": null
+      },
+      "confidence": "unverified",
+      "sourceIds": [],
+      "referenceLinks": []
+    },
+    {
+      "id": "mainboard",
+      "type": "mainboard",
+      "name": "Bo mạch chủ",
+      "node3D": "mainboard",
+      "layerOrder": 1,
+      "placeholderSize": [
+        3.2,
+        0.06,
+        2.0
+      ],
+      "placeholderPosition": [
+        0,
+        0
+      ],
+      "upgradable": false,
+      "specs": {},
+      "confidence": "unverified",
+      "sourceIds": [],
+      "referenceLinks": []
+    },
+    {
+      "id": "ram",
+      "type": "ram",
+      "name": "RAM",
+      "node3D": "ram",
+      "layerOrder": 3,
+      "placeholderSize": [
+        0.9,
+        0.06,
+        0.3
+      ],
+      "placeholderPosition": [
+        0.2,
+        -0.3
+      ],
+      "upgradable": "unknown",
+      "specs": {
+        "type": null,
+        "slots": null,
+        "maxCapacityGB": null,
+        "soldered": null
+      },
+      "confidence": "unverified",
+      "sourceIds": [],
+      "referenceLinks": [],
+      "notes": "Điền sau khi đọc BIOS/HWiNFO và đối chiếu tài liệu MSI."
+    },
+    {
+      "id": "ssd",
+      "type": "ssd",
+      "name": "SSD M.2",
+      "node3D": "ssd",
+      "layerOrder": 3,
+      "placeholderSize": [
+        0.8,
+        0.04,
+        0.25
+      ],
+      "placeholderPosition": [
+        -0.9,
+        -0.3
+      ],
+      "upgradable": "unknown",
+      "specs": {
+        "slots": null,
+        "formFactor": null,
+        "interface": null,
+        "pcieGen": null
+      },
+      "confidence": "unverified",
+      "sourceIds": [],
+      "referenceLinks": []
+    },
+    {
+      "id": "wifi",
+      "type": "wifi",
+      "name": "Card Wi-Fi",
+      "node3D": "wifi",
+      "layerOrder": 3,
+      "placeholderSize": [
+        0.45,
+        0.03,
+        0.3
+      ],
+      "placeholderPosition": [
+        -1.2,
+        0.5
+      ],
+      "upgradable": "unknown",
+      "specs": {
+        "formFactor": null,
+        "standard": null
+      },
+      "confidence": "unverified",
+      "sourceIds": [],
+      "referenceLinks": []
+    },
+    {
+      "id": "fan",
+      "type": "fan",
+      "name": "Quạt tản nhiệt",
+      "node3D": "fan",
+      "layerOrder": 4,
+      "placeholderSize": [
+        0.8,
+        0.1,
+        0.8
+      ],
+      "placeholderPosition": [
+        1.1,
+        0.3
+      ],
+      "upgradable": "unknown",
+      "specs": {},
+      "confidence": "unverified",
+      "sourceIds": [],
+      "referenceLinks": []
+    },
+    {
+      "id": "heatpipe",
+      "type": "heatpipe",
+      "name": "Ống đồng tản nhiệt",
+      "node3D": "heatpipe",
+      "layerOrder": 4,
+      "placeholderSize": [
+        1.4,
+        0.05,
+        0.25
+      ],
+      "placeholderPosition": [
+        0.4,
+        0.2
+      ],
+      "upgradable": "unknown",
+      "specs": {},
+      "confidence": "unverified",
+      "sourceIds": [],
+      "referenceLinks": []
+    }
+  ],
+  "sources": [],
+  "lastUpdated": "2026-12-01"
+}

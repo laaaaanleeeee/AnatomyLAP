@@ -6,14 +6,7 @@ export type Confidence =
   | "unverified"; // thiếu nguồn hoặc nguồn mâu thuẫn
 
 export type ComponentType =
-  | "back-cover"
-  | "battery"
-  | "mainboard"
-  | "ram"
-  | "ssd"
-  | "wifi"
-  | "fan"
-  | "heatpipe";
+  "back-cover" | "battery" | "mainboard" | "ram" | "ssd" | "wifi" | "fan" | "heatpipe";
 
 export interface Source {
   id: string;

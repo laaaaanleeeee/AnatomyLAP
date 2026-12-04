@@ -4,10 +4,11 @@ out
 .env*.local
 .DS_Store
 *.tsbuildinfo
+coverage
 next-env.d.ts
 # File nguồn Blender nặng: lưu riêng (Git LFS hoặc ngoài repo)
 *.blend1
 
 
+# Tài liệu nội bộ (SPEC, checklist) không đưa lên repo
 /docs
-/data

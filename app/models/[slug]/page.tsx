@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import ExplodedViewer from "@/components/ExplodedViewer";
 import { getModel, listModels } from "@/lib/data";
+import styles from "./page.module.css";
 
 export async function generateStaticParams() {
   const models = await listModels();
@@ -17,9 +18,9 @@ export default async function ModelPage({ params }: { params: Promise<{ slug: st
       <h1>
         {model.brand} {model.series} {model.modelCode}
       </h1>
-      <p className="notice">
-        Mô hình minh họa, chưa phải bản vẽ kỹ thuật. Thông tin gắn nhãn &ldquo;Chưa xác minh&rdquo; có thể
-        sai hoặc thiếu. Tự mở máy có thể ảnh hưởng bảo hành.
+      <p className={styles.notice}>
+        Mô hình minh họa, chưa phải bản vẽ kỹ thuật. Thông tin gắn nhãn &ldquo;Chưa xác minh&rdquo; có thể sai
+        hoặc thiếu. Tự mở máy có thể ảnh hưởng bảo hành.
       </p>
       <ExplodedViewer components={model.components} />
     </main>
