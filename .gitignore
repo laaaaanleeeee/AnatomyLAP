@@ -4,10 +4,12 @@ out
 .env*.local
 .DS_Store
 *.tsbuildinfo
+coverage
 next-env.d.ts
 # File nguồn Blender nặng: lưu riêng (Git LFS hoặc ngoài repo)
 *.blend1
 
 
 /docs
-/data
+
+.claude/settings.local.json

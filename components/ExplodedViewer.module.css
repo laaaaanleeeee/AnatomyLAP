@@ -1,0 +1,41 @@
+.viewer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: var(--space-4);
+  align-items: start;
+}
+
+.stage {
+  position: relative;
+  height: 520px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: color-mix(in srgb, var(--paper) 90%, var(--accent) 10%);
+}
+
+.control {
+  position: absolute;
+  left: var(--space-3);
+  right: var(--space-3);
+  bottom: 10px;
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+  font-size: var(--text-sm);
+  color: var(--ink-soft);
+}
+
+.control input {
+  flex: 1;
+}
+
+@media (max-width: 800px) {
+  .viewer {
+    grid-template-columns: 1fr;
+  }
+
+  .stage {
+    height: 380px;
+  }
+}

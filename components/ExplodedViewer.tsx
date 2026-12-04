@@ -5,6 +5,7 @@ import { OrbitControls } from "@react-three/drei";
 import { useMemo, useState } from "react";
 import type { ComponentData } from "@/lib/types";
 import ComponentPanel from "./ComponentPanel";
+import styles from "./ExplodedViewer.module.css";
 
 const LAYER_GAP = 0.9;
 
@@ -48,8 +49,8 @@ export default function ExplodedViewer({ components }: { components: ComponentDa
   );
 
   return (
-    <div className="viewer">
-      <div className="viewer-stage">
+    <div className={styles.viewer}>
+      <div className={styles.stage}>
         <Canvas camera={{ position: [4, 3.5, 5], fov: 45 }} onPointerMissed={() => setSelectedId(null)}>
           <ambientLight intensity={0.7} />
           <directionalLight position={[5, 8, 4]} intensity={1.1} />
@@ -65,7 +66,7 @@ export default function ExplodedViewer({ components }: { components: ComponentDa
           <OrbitControls makeDefault enableDamping />
         </Canvas>
 
-        <label className="explode-control">
+        <label className={styles.control}>
           <span>Mức tách tầng</span>
           <input
             type="range"

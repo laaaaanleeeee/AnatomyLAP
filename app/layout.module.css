@@ -1,0 +1,29 @@
+.shell {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: var(--space-6) var(--space-5) var(--space-16);
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--line);
+  margin-bottom: var(--space-8);
+}
+
+.title {
+  font-size: var(--text-xl);
+  font-weight: 700;
+  text-decoration: none;
+  color: var(--ink);
+}
+
+.note {
+  color: var(--ink-soft);
+  font-size: var(--text-sm);
+  margin: 0;
+}

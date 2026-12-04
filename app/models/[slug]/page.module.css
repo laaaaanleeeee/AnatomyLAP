@@ -1,0 +1,8 @@
+.notice {
+  border-left: 3px solid var(--warn);
+  padding: var(--space-2) var(--space-3);
+  margin: 0 0 var(--space-5);
+  color: var(--ink-soft);
+  font-size: var(--text-sm);
+  max-width: 70ch;
+}
