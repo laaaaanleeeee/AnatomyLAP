@@ -10,5 +10,6 @@ next-env.d.ts
 *.blend1
 
 
-# Tài liệu nội bộ (SPEC, checklist) không đưa lên repo
 /docs
+
+.claude/settings.local.json
