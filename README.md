@@ -18,7 +18,7 @@ Chi tiết trong [`docs/SPEC.md`](docs/SPEC.md).
 
 ## Bắt đầu
 
-Yêu cầu: Node.js 20 trở lên.
+Yêu cầu: Node.js 24.15 trở lên (xem `.nvmrc`).
 
 ```bash
 npm install
@@ -31,11 +31,22 @@ Các lệnh khác:
 
 ```bash
 npm run typecheck       # kiểm tra kiểu TypeScript
+npm run lint            # ESLint
+npm run format          # định dạng code bằng Prettier (format:check để chỉ kiểm tra)
+npm test                # chạy test (Vitest); test:watch để chạy liên tục
 npm run validate-data   # kiểm tra dữ liệu model
 npm run build           # build production
 ```
 
-> Khung này được tạo mà chưa chạy `npm install` và `npm run build`. Nếu gặp lỗi phiên bản thư viện (đặc biệt Next, React Three Fiber, drei), hãy chỉnh lại số phiên bản trong `package.json` cho khớp nhau.
+## CI và deploy
+
+- Mỗi lần push và mỗi PR, GitHub Actions (`.github/workflows/ci.yml`) chạy: `typecheck` → `lint` → `format:check` → `validate-data` → `test` → `build`.
+- Vercel tự deploy khi repo được kết nối: nhánh `main` lên production, mỗi PR có link xem trước.
+- Analytics: Vercel Web Analytics (không dùng cookie), chỉ gửi dữ liệu khi chạy trên Vercel.
+
+## Quy ước CSS
+
+CSS thuần, không dùng framework. `app/globals.css` chỉ chứa biến (màu, khoảng cách, font), reset và kiểu chữ cơ bản. Kiểu của từng component để trong file `*.module.css` cạnh component. Màu nhãn tin cậy (`--conf-*`) và trạng thái tương thích (`--compat-*`) dùng chung toàn site; test `lib/tokens.test.ts` kiểm tra độ tương phản ≥ 4.5:1 ở cả chế độ sáng và tối.
 
 ## Cấu trúc thư mục
 
