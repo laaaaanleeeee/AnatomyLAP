@@ -1,6 +1,6 @@
 ---
 name: implement-feature
-description: Thực hiện trọn vẹn một feature (F0–F10) hoặc một mục lẻ trong docs/CHECKLIST-v1.md của AnatomyLAP - tạo nhánh, viết code, chạy đủ các bước CI, đánh dấu checklist, commit và báo cáo. Dùng khi người dùng nói "làm F1", "thực hiện feature F4", "implement F3", hoặc nêu tên một mục trong checklist.
+description: Thực hiện trọn vẹn một feature (F0–F10) hoặc một mục lẻ trong docs/CHECKLIST-v1.md của AnatomyLAP - tạo nhánh, viết code, chạy đủ các bước CI, đánh dấu checklist và báo cáo (không tự commit hay push). Dùng khi người dùng nói "làm F1", "thực hiện feature F4", "implement F3", hoặc nêu tên một mục trong checklist.
 ---
 
 # Thực hiện một feature trong checklist
@@ -39,15 +39,23 @@ Với việc giao diện, chạy app và gọi các trang bị ảnh hưởng đ
 
 Trong `docs/CHECKLIST-v1.md`, chỉ đánh `[x]` cho mục thật sự xong và đã kiểm tra. Mục để lại cho người dùng giữ `[ ]` và thêm ghi chú nghiêng ngắn nói lý do (ví dụ _(cần thao tác trên dashboard Vercel)_). Đánh dấu cả các dòng tương ứng trong "Việc nên làm ngay". Nếu thấy kế hoạch cần đổi, nói trong báo cáo, không tự viết lại kế hoạch.
 
-## 6. Commit
+## 6. Không commit: để người dùng kiểm tra
 
-Một commit (hoặc vài commit theo logic) trên nhánh feature: `feat(fN): <tóm tắt>`, phần thân liệt kê các thay đổi chính. Không push hay mở PR trừ khi người dùng yêu cầu.
+**Không chạy `git add`, `git commit`, `git push` hay mở PR.** Để mọi thay đổi trong working tree cho người dùng xem bằng `git status` / `git diff`. Gọi skill này không có nghĩa là được phép commit (xem mục "Không tự commit, push" trong AGENTS.md).
+
+Chuẩn bị sẵn trong báo cáo:
+
+- danh sách file thêm/sửa/xóa (`git status --short`);
+- commit message đề xuất: `feat(fN): <tóm tắt>`, phần thân liệt kê các thay đổi chính.
+
+Chỉ commit khi người dùng trả lời đồng ý trong tin nhắn sau, và chỉ làm đúng việc họ cho phép (commit không bao gồm push).
 
 ## 7. Báo cáo (tiếng Việt)
 
-1. **Tóm tắt**: bao nhiêu mục đã xong, mục nào còn lại, tên nhánh và commit.
+1. **Tóm tắt**: bao nhiêu mục đã xong, mục nào còn lại, tên nhánh; nói rõ thay đổi **chưa được commit**.
 2. **Kết quả kiểm tra**: bảng từng bước kiểm tra và kết quả (số test, các route được build).
 3. **Đã làm**: theo từng mục checklist, thay đổi gì, kèm link tới file.
 4. **Quyết định tự đưa ra**: những gì tự chọn khi không được dặn, để người dùng có thể đổi lại.
 5. **Còn lại / cần bạn làm**: mục cần người dùng, và tiêu chí "Xong khi" đã đạt chưa.
 6. **Lưu ý**: các lỗi/điểm bất ngờ gặp phải.
+7. **Commit đề xuất**: danh sách file và commit message ở bước 6, kết thúc bằng câu hỏi "Bạn muốn tôi commit không?".

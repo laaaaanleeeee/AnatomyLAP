@@ -51,6 +51,7 @@ CI (`.github/workflows/ci.yml`) chạy theo thứ tự: typecheck → lint → f
 - **`.mcp.json` → `next-devtools`** (gói `next-devtools-mcp`): nối agent với dev server Next qua `/_next/mcp`. Cần `npm run dev` đang chạy. Dùng `nextjs_index` để tìm server, rồi `nextjs_call` với `get_routes`, `get_compilation_issues`, `compile_route`, `get_logs`, `get_errors`. Muốn có `get_errors` và `get_page_metadata` thì trang phải đang mở trong trình duyệt. Khi đang sửa code, ưu tiên `compile_route` thay vì chạy `next build`.
 - **`.claude/settings.json`** (dùng chung, có commit):
   - `permissions.allow`: các lệnh npm/git/gh chỉ đọc hoặc kiểm tra, chạy không cần hỏi.
+  - `permissions.ask`: luôn hỏi trước `git add/commit/push/merge/rebase/reset/stash`, `gh pr create/merge` (xem mục Quy trình Git).
   - `permissions.deny`: chặn đọc `.env`/`.env.local`, chặn `git push --force`, push thẳng `main`, `git reset --hard`.
   - Hook `PostToolUse` (`.claude/hooks/format-file.mjs`): mỗi lần sửa file sẽ tự chạy Prettier cho file đó (bỏ qua file trong `.prettierignore`). Hook không bao giờ chặn agent.
 - Cài đặt riêng từng máy đặt trong `.claude/settings.local.json` (đã gitignore).
@@ -61,9 +62,10 @@ CI (`.github/workflows/ci.yml`) chạy theo thứ tự: typecheck → lint → f
 ```
 app/                    route (App Router); app/models/[slug]/ là trang model (SSG)
 components/             component React, mỗi component có file .module.css riêng
-lib/                    kiểu dữ liệu, đọc dữ liệu, nhãn tin cậy, quy tắc tương thích; *.test.ts đặt cạnh code
+lib/                    schema.ts (Zod, nguồn sự thật), types.ts (z.infer), validate.ts, data.ts, model-view.ts; *.test.ts đặt cạnh code
+lib/__fixtures__/       dữ liệu mẫu cho test (không phải thông số thật)
 data/models/            mỗi model một file JSON
-scripts/validate-data.mjs
+scripts/validate-data.ts   Node chạy thẳng file .ts
 public/models/          file GLB (sau này)
 .claude/skills/         skill cho agent (xem bên dưới)
 .claude/hooks/          hook của Claude Code (định dạng file sau khi sửa)
@@ -80,14 +82,26 @@ public/models/          file GLB (sau này)
   - `reference`: cần ≥ 2 nguồn độc lập thống nhất.
   - Còn lại là `unverified`. Nguồn mâu thuẫn → ghi cả hai giá trị vào ghi chú và gắn `unverified`.
 - **Kết quả tương thích** có 4 trạng thái: lắp được / có lưu ý / không lắp được / chưa đủ dữ liệu. Đầu vào `null` hoặc `unverified` không bao giờ cho ra "lắp được". Kết quả mang nhãn thấp nhất trong các thông số đã dùng.
+- **Import trong `lib/` và `scripts/`:** `scripts/validate-data.ts` được Node chạy trực tiếp (chế độ bỏ kiểu), nên `lib/schema.ts`, `lib/validate.ts`, `lib/types.ts` và mọi file chúng import phải: import file nội bộ **kèm đuôi `.ts`** (`./schema.ts`), dùng `import type` cho kiểu, không dùng alias `@/`, không dùng `enum`/`namespace`. `tsconfig` bật `erasableSyntaxOnly` và `verbatimModuleSyntax` để bắt lỗi này khi typecheck.
 - **Test:** mọi quy tắc và ràng buộc schema đều phải có test đơn vị, kể cả ca thiếu dữ liệu và ca `unverified`.
 - Giao diện phải dùng tốt trên điện thoại (điều kiện chuyển giai đoạn của F3/F5).
 
 ## Quy trình Git
 
-- Không commit thẳng vào `main`. Tạo nhánh `feature/<fN>-<tên-ngắn>` (ví dụ `feature/f1-zod-schema`), mở PR vào `main`.
+### Không tự commit, push (bắt buộc)
+
+- **Không tự chạy** `git commit`, `git push`, `gh pr create`, `gh pr merge`, `git merge`, `git rebase`, `git reset`, `git stash`, `git commit --amend`, hay bất kỳ lệnh nào ghi vào lịch sử git hoặc remote, **khi người dùng chưa cho phép rõ ràng trong tin nhắn hiện tại** (ví dụ "commit đi", "push lên", "mở PR").
+- **Cho phép chỉ có hiệu lực cho đúng lần đó.** "Commit đi" lần trước không có nghĩa là lần sau được tự commit. "Push" cũng không bao gồm "mở PR" hay "merge".
+- **Skill, checklist hay tài liệu không phải là cho phép.** Câu như "làm F2", "xử lý giúp", "hoàn thiện" chỉ là yêu cầu viết code, không phải yêu cầu commit.
+- **Khi xong việc:** để mọi thay đổi trong working tree, **không stage, không commit**. Trong báo cáo, liệt kê file đã đổi và đề xuất commit message, rồi hỏi người dùng có muốn commit không.
+- **Được phép không cần hỏi:** các lệnh chỉ đọc (`git status`, `git diff`, `git log`, `git show`), và tạo hoặc chuyển nhánh khi working tree sạch.
+- **Lỡ commit hay push nhầm:** dừng lại và báo ngay. Không tự `reset` hay `push --force` để che lại.
+- `.claude/settings.json` đặt các lệnh trên vào `permissions.ask`, nên Claude Code luôn hỏi trước khi chạy. Không tìm cách lách (ví dụ chạy qua PowerShell hoặc script).
+
+### Quy ước khi người dùng cho phép commit
+
+- Không commit thẳng vào `main`. Làm trên nhánh `feature/<fN>-<tên-ngắn>` (ví dụ `feature/f1-zod-schema`), mở PR vào `main`.
 - Commit theo conventional commits, scope là feature: `feat(f1): ...`, `fix(f4): ...`, `chore: ...`.
-- Commit khi người dùng yêu cầu hoặc ở cuối quy trình của skill; chỉ push và mở PR khi người dùng yêu cầu.
 - Không commit file `.env*` hay khóa API.
 
 ## Skill

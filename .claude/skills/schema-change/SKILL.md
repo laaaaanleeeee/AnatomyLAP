@@ -18,14 +18,16 @@ Schema là hợp đồng giữa dữ liệu, giao diện, bộ quy tắc tương
 1. **`lib/schema.ts`**: sửa schema Zod. Ràng buộc chéo (giữa các trường, giữa `sourceIds` và `sources`...) viết trong `superRefine`, mỗi lỗi có `path` chỉ đúng trường và `message` tiếng Việt dễ hiểu.
 2. **`lib/types.ts`**: chỉ `export type X = z.infer<typeof XSchema>`. Không viết interface bằng tay.
 3. **`data/models/*.json`**: chuyển đổi dữ liệu cũ. Trường mới chưa có nguồn → `null` + `unverified`. **Không điền giá trị đoán.**
-4. **`scripts/validate-data.mjs`**: phải dùng chung schema (không lặp lại logic kiểm tra). Lỗi in ra dạng `[tên-file] đường.dẫn.trường: thông báo`.
-5. **`lib/data.ts`**: parse bằng schema khi đọc; dữ liệu sai thì build lỗi.
+4. **`lib/validate.ts`** và **`scripts/validate-data.ts`**: dùng chung schema (không lặp lại logic kiểm tra). Lỗi in ra dạng `[tên-file] đường.dẫn.trường: thông báo`. Ràng buộc chéo liên quan tới nguồn dùng `collectFacts()` trong schema: thêm nhóm thông số mới thì phải thêm vào hàm này.
+   Script được Node chạy thẳng: import nội bộ kèm đuôi `.ts`, không dùng alias `@/` (xem AGENTS.md).
+5. **`lib/data.ts`**: đã gọi `validateModelText`; dữ liệu sai thì build lỗi. Thường không cần sửa.
+   Nếu thêm trường hiển thị: thêm nhãn tiếng Việt trong `lib/model-view.ts`.
 6. **Code dùng trường**: component, bộ quy tắc tương thích. Chạy `npm run typecheck` để TypeScript chỉ ra chỗ cần sửa.
 7. **`docs/DATA_GUIDE.md`**: cập nhật mô tả trường và quy định.
 
 ## 3. Test
 
-Trong `lib/schema.test.ts`:
+Trong `lib/schema.test.ts`, dùng model mẫu `lib/__fixtures__/model.ts` (cập nhật fixture khi thêm trường bắt buộc):
 
 - Một bộ dữ liệu hợp lệ đầy đủ phải parse được.
 - **Mỗi ràng buộc mới một ca vi phạm**, kiểm cả `path` của lỗi chứ không chỉ "có lỗi".

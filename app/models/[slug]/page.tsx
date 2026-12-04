@@ -22,7 +22,7 @@ export default async function ModelPage({ params }: { params: Promise<{ slug: st
         Mô hình minh họa, chưa phải bản vẽ kỹ thuật. Thông tin gắn nhãn &ldquo;Chưa xác minh&rdquo; có thể sai
         hoặc thiếu. Tự mở máy có thể ảnh hưởng bảo hành.
       </p>
-      <ExplodedViewer components={model.components} />
+      <ExplodedViewer model={model} />
     </main>
   );
 }

@@ -3,7 +3,7 @@
 import { Canvas } from "@react-three/fiber";
 import { OrbitControls } from "@react-three/drei";
 import { useMemo, useState } from "react";
-import type { ComponentData } from "@/lib/types";
+import type { LaptopModel, LayoutItem } from "@/lib/types";
 import ComponentPanel from "./ComponentPanel";
 import styles from "./ExplodedViewer.module.css";
 
@@ -15,13 +15,15 @@ function Block({
   selected,
   onSelect,
 }: {
-  item: ComponentData;
+  item: LayoutItem;
   explode: number;
   selected: boolean;
   onSelect: () => void;
 }) {
-  const [x, z] = item.placeholderPosition;
-  const y = item.layerOrder * LAYER_GAP * explode;
+  // Chưa có vị trí thì đặt ở tâm; vị trí chưa xác minh hiển thị mờ hơn.
+  const [x, z] = item.position.value ?? [0, 0];
+  const y = item.layer * LAYER_GAP * explode;
+  const opacity = item.kind === "back-cover" ? 0.35 : item.position.confidence === "unverified" ? 0.6 : 0.95;
   return (
     <mesh
       position={[x, y, z]}
@@ -30,23 +32,17 @@ function Block({
         onSelect();
       }}
     >
-      <boxGeometry args={item.placeholderSize} />
-      <meshStandardMaterial
-        color={selected ? "#0f6b7a" : "#8fa3a8"}
-        transparent
-        opacity={item.type === "back-cover" ? 0.35 : 0.95}
-      />
+      <boxGeometry args={item.size} />
+      <meshStandardMaterial color={selected ? "#0f6b7a" : "#8fa3a8"} transparent opacity={opacity} />
     </mesh>
   );
 }
 
-export default function ExplodedViewer({ components }: { components: ComponentData[] }) {
+export default function ExplodedViewer({ model }: { model: LaptopModel }) {
+  const items = model.layout;
   const [explode, setExplode] = useState(0.6);
   const [selectedId, setSelectedId] = useState<string | null>(null);
-  const selected = useMemo(
-    () => components.find((c) => c.id === selectedId) ?? null,
-    [components, selectedId]
-  );
+  const selected = useMemo(() => items.find((c) => c.id === selectedId) ?? null, [items, selectedId]);
 
   return (
     <div className={styles.viewer}>
@@ -54,7 +50,7 @@ export default function ExplodedViewer({ components }: { components: ComponentDa
         <Canvas camera={{ position: [4, 3.5, 5], fov: 45 }} onPointerMissed={() => setSelectedId(null)}>
           <ambientLight intensity={0.7} />
           <directionalLight position={[5, 8, 4]} intensity={1.1} />
-          {components.map((c) => (
+          {items.map((c) => (
             <Block
               key={c.id}
               item={c}
@@ -79,7 +75,7 @@ export default function ExplodedViewer({ components }: { components: ComponentDa
         </label>
       </div>
 
-      <ComponentPanel component={selected} />
+      <ComponentPanel model={model} item={selected} />
     </div>
   );
 }

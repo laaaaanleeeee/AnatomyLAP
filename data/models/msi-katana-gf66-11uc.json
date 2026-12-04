@@ -3,198 +3,268 @@
   "brand": "MSI",
   "series": "Katana GF66",
   "modelCode": "11UC",
-  "releaseYear": null,
-  "warrantyNotes": {
-    "text": "Chưa có dữ liệu. Cần kiểm tra chính sách bảo hành khi tự mở máy tại Việt Nam.",
-    "confidence": "unverified",
-    "sourceIds": []
+  "ram": {
+    "generation": {
+      "value": null,
+      "confidence": "unverified",
+      "sourceIds": []
+    },
+    "formFactor": {
+      "value": null,
+      "confidence": "unverified",
+      "sourceIds": []
+    },
+    "slots": {
+      "value": null,
+      "confidence": "unverified",
+      "sourceIds": []
+    },
+    "solderedGB": {
+      "value": null,
+      "confidence": "unverified",
+      "sourceIds": []
+    },
+    "maxPerSlotGB": {
+      "value": null,
+      "confidence": "unverified",
+      "sourceIds": []
+    },
+    "maxTotalGB": {
+      "value": null,
+      "confidence": "unverified",
+      "sourceIds": []
+    },
+    "supportedSpeedMTs": {
+      "value": null,
+      "confidence": "unverified",
+      "sourceIds": []
+    }
   },
-  "components": [
+  "storage": {
+    "slotCount": {
+      "value": null,
+      "confidence": "unverified",
+      "sourceIds": []
+    },
+    "slots": [
+      {
+        "id": "ssd-1",
+        "sizes": {
+          "value": null,
+          "confidence": "unverified",
+          "sourceIds": []
+        },
+        "protocols": {
+          "value": null,
+          "confidence": "unverified",
+          "sourceIds": []
+        },
+        "pcieGen": {
+          "value": null,
+          "confidence": "unverified",
+          "sourceIds": []
+        },
+        "doubleSidedOk": {
+          "value": null,
+          "confidence": "unverified",
+          "sourceIds": []
+        },
+        "occupiedByDefault": {
+          "value": null,
+          "confidence": "unverified",
+          "sourceIds": []
+        }
+      }
+    ]
+  },
+  "wifi": {
+    "size": {
+      "value": null,
+      "confidence": "unverified",
+      "sourceIds": []
+    },
+    "interface": {
+      "value": null,
+      "confidence": "unverified",
+      "sourceIds": []
+    },
+    "biosWhitelist": {
+      "value": null,
+      "confidence": "unverified",
+      "sourceIds": []
+    },
+    "antennaCount": {
+      "value": null,
+      "confidence": "unverified",
+      "sourceIds": []
+    }
+  },
+  "battery": {
+    "capacityWh": {
+      "value": null,
+      "confidence": "unverified",
+      "sourceIds": []
+    }
+  },
+  "layout": [
     {
       "id": "back-cover",
-      "type": "back-cover",
-      "name": "Nắp lưng",
-      "node3D": "back_cover",
-      "layerOrder": 5,
-      "placeholderSize": [
+      "kind": "back-cover",
+      "position": {
+        "value": [
+          0,
+          0
+        ],
+        "confidence": "unverified",
+        "sourceIds": [],
+        "note": "Vị trí placeholder, chưa có nguồn."
+      },
+      "size": [
         3.6,
         0.08,
         2.4
       ],
-      "placeholderPosition": [
-        0,
-        0
-      ],
-      "upgradable": "unknown",
-      "specs": {},
-      "confidence": "unverified",
-      "sourceIds": [],
-      "referenceLinks": []
+      "layer": 5
     },
     {
       "id": "battery",
-      "type": "battery",
-      "name": "Pin",
-      "node3D": "battery",
-      "layerOrder": 2,
-      "placeholderSize": [
+      "kind": "battery",
+      "position": {
+        "value": [
+          0,
+          0.7
+        ],
+        "confidence": "unverified",
+        "sourceIds": [],
+        "note": "Vị trí placeholder, chưa có nguồn."
+      },
+      "size": [
         2.4,
         0.12,
         0.8
       ],
-      "placeholderPosition": [
-        0,
-        0.7
-      ],
-      "upgradable": "unknown",
-      "specs": {
-        "capacityWh": null
-      },
-      "confidence": "unverified",
-      "sourceIds": [],
-      "referenceLinks": []
+      "layer": 2
     },
     {
       "id": "mainboard",
-      "type": "mainboard",
-      "name": "Bo mạch chủ",
-      "node3D": "mainboard",
-      "layerOrder": 1,
-      "placeholderSize": [
+      "kind": "mainboard",
+      "position": {
+        "value": [
+          0,
+          0
+        ],
+        "confidence": "unverified",
+        "sourceIds": [],
+        "note": "Vị trí placeholder, chưa có nguồn."
+      },
+      "size": [
         3.2,
         0.06,
-        2.0
+        2
       ],
-      "placeholderPosition": [
-        0,
-        0
-      ],
-      "upgradable": false,
-      "specs": {},
-      "confidence": "unverified",
-      "sourceIds": [],
-      "referenceLinks": []
+      "layer": 1
     },
     {
       "id": "ram",
-      "type": "ram",
-      "name": "RAM",
-      "node3D": "ram",
-      "layerOrder": 3,
-      "placeholderSize": [
+      "kind": "ram",
+      "position": {
+        "value": [
+          0.2,
+          -0.3
+        ],
+        "confidence": "unverified",
+        "sourceIds": [],
+        "note": "Vị trí placeholder, chưa có nguồn."
+      },
+      "size": [
         0.9,
         0.06,
         0.3
       ],
-      "placeholderPosition": [
-        0.2,
-        -0.3
-      ],
-      "upgradable": "unknown",
-      "specs": {
-        "type": null,
-        "slots": null,
-        "maxCapacityGB": null,
-        "soldered": null
-      },
-      "confidence": "unverified",
-      "sourceIds": [],
-      "referenceLinks": [],
-      "notes": "Điền sau khi đọc BIOS/HWiNFO và đối chiếu tài liệu MSI."
+      "layer": 3
     },
     {
-      "id": "ssd",
-      "type": "ssd",
-      "name": "SSD M.2",
-      "node3D": "ssd",
-      "layerOrder": 3,
-      "placeholderSize": [
+      "id": "ssd-1",
+      "kind": "ssd",
+      "position": {
+        "value": [
+          -0.9,
+          -0.3
+        ],
+        "confidence": "unverified",
+        "sourceIds": [],
+        "note": "Vị trí placeholder, chưa có nguồn."
+      },
+      "size": [
         0.8,
         0.04,
         0.25
       ],
-      "placeholderPosition": [
-        -0.9,
-        -0.3
-      ],
-      "upgradable": "unknown",
-      "specs": {
-        "slots": null,
-        "formFactor": null,
-        "interface": null,
-        "pcieGen": null
-      },
-      "confidence": "unverified",
-      "sourceIds": [],
-      "referenceLinks": []
+      "layer": 3
     },
     {
       "id": "wifi",
-      "type": "wifi",
-      "name": "Card Wi-Fi",
-      "node3D": "wifi",
-      "layerOrder": 3,
-      "placeholderSize": [
+      "kind": "wifi",
+      "position": {
+        "value": [
+          -1.2,
+          0.5
+        ],
+        "confidence": "unverified",
+        "sourceIds": [],
+        "note": "Vị trí placeholder, chưa có nguồn."
+      },
+      "size": [
         0.45,
         0.03,
         0.3
       ],
-      "placeholderPosition": [
-        -1.2,
-        0.5
-      ],
-      "upgradable": "unknown",
-      "specs": {
-        "formFactor": null,
-        "standard": null
-      },
-      "confidence": "unverified",
-      "sourceIds": [],
-      "referenceLinks": []
+      "layer": 3
     },
     {
       "id": "fan",
-      "type": "fan",
-      "name": "Quạt tản nhiệt",
-      "node3D": "fan",
-      "layerOrder": 4,
-      "placeholderSize": [
+      "kind": "fan",
+      "position": {
+        "value": [
+          1.1,
+          0.3
+        ],
+        "confidence": "unverified",
+        "sourceIds": [],
+        "note": "Vị trí placeholder, chưa có nguồn."
+      },
+      "size": [
         0.8,
         0.1,
         0.8
       ],
-      "placeholderPosition": [
-        1.1,
-        0.3
-      ],
-      "upgradable": "unknown",
-      "specs": {},
-      "confidence": "unverified",
-      "sourceIds": [],
-      "referenceLinks": []
+      "layer": 4
     },
     {
       "id": "heatpipe",
-      "type": "heatpipe",
-      "name": "Ống đồng tản nhiệt",
-      "node3D": "heatpipe",
-      "layerOrder": 4,
-      "placeholderSize": [
+      "kind": "heatpipe",
+      "position": {
+        "value": [
+          0.4,
+          0.2
+        ],
+        "confidence": "unverified",
+        "sourceIds": [],
+        "note": "Vị trí placeholder, chưa có nguồn."
+      },
+      "size": [
         1.4,
         0.05,
         0.25
       ],
-      "placeholderPosition": [
-        0.4,
-        0.2
-      ],
-      "upgradable": "unknown",
-      "specs": {},
-      "confidence": "unverified",
-      "sourceIds": [],
-      "referenceLinks": []
+      "layer": 4
     }
   ],
+  "warrantyNotes": {
+    "value": "Chưa có dữ liệu. Cần kiểm tra chính sách bảo hành khi tự mở máy tại Việt Nam.",
+    "confidence": "unverified",
+    "sourceIds": []
+  },
   "sources": [],
-  "lastUpdated": "2026-12-01"
+  "lastUpdated": "2026-12-04"
 }
