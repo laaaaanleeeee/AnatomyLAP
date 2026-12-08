@@ -3,3 +3,8 @@
   max-width: 60ch;
   margin: 0 0 var(--space-6);
 }
+
+.request {
+  margin: var(--space-6) 0 0;
+  font-size: var(--text-sm);
+}

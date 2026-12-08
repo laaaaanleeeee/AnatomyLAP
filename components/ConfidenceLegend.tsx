@@ -1,5 +1,6 @@
 import { CONFIDENCE_HINT } from "@/lib/confidence";
 import { CONFIDENCE_LEVELS } from "@/lib/schema";
+import Link from "next/link";
 import ConfidenceBadge from "./ConfidenceBadge";
 import styles from "./ConfidenceLegend.module.css";
 
@@ -18,6 +19,9 @@ export default function ConfidenceLegend() {
           </div>
         ))}
       </dl>
+      <p className={styles.more}>
+        <Link href="/do-tin-cay">Nhãn được gắn theo điều kiện nào?</Link>
+      </p>
     </section>
   );
 }
