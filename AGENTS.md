@@ -34,7 +34,7 @@ Node ≥ 24.15 (`.nvmrc`).
 
 ```bash
 npm run dev             # chạy dev server
-npm run typecheck       # tsc --noEmit
+npm run typecheck       # next typegen + tsc --noEmit (sinh kiểu route như PageProps trước)
 npm run lint            # eslint .
 npm run format          # prettier --write . (format:check để chỉ kiểm tra)
 npm test                # vitest run (test:watch để chạy liên tục)
