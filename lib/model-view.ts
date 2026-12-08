@@ -103,7 +103,12 @@ export function factsForLayoutItem(model: LaptopModel, item: LayoutItem): FactRo
   out.push({
     key: `layout.${item.id}.position`,
     label: "Vị trí trên sơ đồ",
-    display: item.position.value === null ? NO_DATA : "Minh họa theo nguồn",
+    display:
+      item.position.value === null
+        ? NO_DATA
+        : item.position.confidence === "unverified"
+          ? "Ước lượng, chưa có nguồn xác nhận"
+          : "Minh họa theo nguồn",
     fact: item.position,
   });
   return out;

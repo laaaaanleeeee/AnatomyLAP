@@ -47,6 +47,14 @@ describe("factsForLayoutItem", () => {
     expect(row.fact.confidence).toBe("unverified");
   });
 
+  it("vị trí unverified không được ghi là theo nguồn", () => {
+    const pos = (id: string) =>
+      factsForLayoutItem(model, byId(id)).find((r) => r.label === "Vị trí trên sơ đồ")!;
+    expect(pos("wifi").display).toBe("Ước lượng, chưa có nguồn xác nhận");
+    expect(pos("ram-1").display).toBe("Minh họa theo nguồn");
+    expect(pos("ssd-1").display).toBe(NO_DATA);
+  });
+
   it("linh kiện chỉ hiển thị (mainboard) chỉ có dòng vị trí", () => {
     expect(factsForLayoutItem(model, byId("mainboard")).map((r) => r.label)).toEqual(["Vị trí trên sơ đồ"]);
   });
