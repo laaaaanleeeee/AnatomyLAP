@@ -1,6 +1,7 @@
 import type { LaptopModel, LayoutItem } from "@/lib/types";
 import { factsForLayoutItem, KIND_LABEL } from "@/lib/model-view";
 import ConfidenceBadge from "./ConfidenceBadge";
+import SourceLinks from "./SourceLinks";
 import styles from "./ComponentPanel.module.css";
 
 export default function ComponentPanel({ model, item }: { model: LaptopModel; item: LayoutItem | null }) {
@@ -13,7 +14,6 @@ export default function ComponentPanel({ model, item }: { model: LaptopModel; it
   }
 
   const facts = factsForLayoutItem(model, item);
-  const sourceById = new Map(model.sources.map((s) => [s.id, s]));
 
   return (
     <aside className={styles.panel}>
@@ -28,23 +28,7 @@ export default function ComponentPanel({ model, item }: { model: LaptopModel; it
               {row.fact.note && <span className={styles.hint}>{row.fact.note}</span>}
               {row.fact.sourceIds.length > 0 && (
                 <span className={styles.hint}>
-                  Nguồn:{" "}
-                  {row.fact.sourceIds.map((sid, i) => {
-                    const source = sourceById.get(sid);
-                    const label = source?.title ?? sid;
-                    return (
-                      <span key={sid}>
-                        {i > 0 && ", "}
-                        {source?.url ? (
-                          <a href={source.url} target="_blank" rel="noreferrer">
-                            {label}
-                          </a>
-                        ) : (
-                          label
-                        )}
-                      </span>
-                    );
-                  })}
+                  Nguồn: <SourceLinks sourceIds={row.fact.sourceIds} sources={model.sources} />
                 </span>
               )}
             </dd>

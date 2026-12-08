@@ -1,30 +1,77 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import CompatChecker from "@/components/CompatChecker";
+import ConfidenceLegend from "@/components/ConfidenceLegend";
 import ExplodedViewer from "@/components/ExplodedViewer";
+import SourceList from "@/components/SourceList";
+import UpgradeTable from "@/components/UpgradeTable";
+import WarrantyNotice from "@/components/WarrantyNotice";
 import { getModel, listModels } from "@/lib/data";
+import { modelDisplayName } from "@/lib/model-search";
+import { formatDateVi } from "@/lib/model-view";
 import styles from "./page.module.css";
+
+/** Chỉ có các trang sinh sẵn từ data/models; slug lạ trả 404. */
+export const dynamicParams = false;
 
 export async function generateStaticParams() {
   const models = await listModels();
   return models.map((m) => ({ slug: m.slug }));
 }
 
-export default async function ModelPage({ params }: { params: Promise<{ slug: string }> }) {
+export async function generateMetadata({ params }: PageProps<"/models/[slug]">): Promise<Metadata> {
+  const { slug } = await params;
+  const model = await getModel(slug);
+  if (!model) return {};
+  const name = modelDisplayName(model);
+  // Mô tả không nêu giá trị thông số, để không quảng bá thông tin chưa xác minh như đã biết.
+  const description = `${name} nâng cấp được RAM, SSD M.2, card Wi-Fi nào? Bảng thông số kèm nguồn và nhãn độ tin cậy cho từng dòng.`;
+  const title = `${name}: nâng cấp RAM, SSD, Wi-Fi`;
+  return {
+    title,
+    description,
+    openGraph: { title, description, type: "article", locale: "vi_VN" },
+  };
+}
+
+export default async function ModelPage({ params }: PageProps<"/models/[slug]">) {
   const { slug } = await params;
   const model = await getModel(slug);
   if (!model) notFound();
 
   return (
-    <main>
-      <h1>
-        {model.brand} {model.series} {model.modelCode}
-      </h1>
-      <p className={styles.notice}>
-        Mô hình minh họa, chưa phải bản vẽ kỹ thuật. Thông tin gắn nhãn &ldquo;Chưa xác minh&rdquo; có thể sai
-        hoặc thiếu. Tự mở máy có thể ảnh hưởng bảo hành.
-      </p>
-      <ExplodedViewer model={model} />
+    <main className={styles.page}>
+      <header>
+        <h1>{modelDisplayName(model)}</h1>
+        <p className={styles.meta}>
+          {model.sku && <>SKU: {model.sku} · </>}Dữ liệu cập nhật ngày {formatDateVi(model.lastUpdated)} ·{" "}
+          <a href="#sources">Xem nguồn</a>
+        </p>
+      </header>
+
+      <section aria-labelledby="upgrade">
+        <h2 id="upgrade">Máy này nâng cấp được gì?</h2>
+        <p className={styles.intro}>
+          Thông tin gắn nhãn &ldquo;Chưa xác minh&rdquo; có thể sai hoặc thiếu; đừng dựa vào đó để mua linh
+          kiện.
+        </p>
+        <div className={styles.stack}>
+          <ConfidenceLegend />
+          <UpgradeTable model={model} />
+        </div>
+      </section>
+
+      <WarrantyNotice model={model} />
+
       <CompatChecker model={model} />
+
+      <section aria-labelledby="viewer">
+        <h2 id="viewer">Mô hình linh kiện</h2>
+        <p className={styles.notice}>Mô hình minh họa, không phải bản vẽ kỹ thuật.</p>
+        <ExplodedViewer model={model} />
+      </section>
+
+      <SourceList model={model} />
     </main>
   );
 }

@@ -1,7 +1,35 @@
+.page {
+  display: grid;
+  gap: var(--space-8);
+}
+
+.page h2 {
+  margin: 0 0 var(--space-2);
+  font-size: var(--text-xl);
+}
+
+.meta {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: var(--text-sm);
+}
+
+.intro {
+  margin: 0 0 var(--space-4);
+  color: var(--ink-soft);
+  font-size: var(--text-sm);
+  max-width: 70ch;
+}
+
+.stack {
+  display: grid;
+  gap: var(--space-4);
+}
+
 .notice {
   border-left: 3px solid var(--warn);
   padding: var(--space-2) var(--space-3);
-  margin: 0 0 var(--space-5);
+  margin: 0 0 var(--space-4);
   color: var(--ink-soft);
   font-size: var(--text-sm);
   max-width: 70ch;
