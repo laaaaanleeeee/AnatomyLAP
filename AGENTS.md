@@ -63,6 +63,7 @@ CI (`.github/workflows/ci.yml`) chạy theo thứ tự: typecheck → lint → f
 app/                    route (App Router); app/models/[slug]/ là trang model (SSG)
 components/             component React, mỗi component có file .module.css riêng
 lib/                    schema.ts (Zod, nguồn sự thật), types.ts (z.infer), validate.ts, data.ts, model-view.ts; *.test.ts đặt cạnh code
+lib/compat/             bộ quy tắc tương thích: input.ts (Zod đầu vào linh kiện), engine.ts (bất biến), ram/ssd/wifi.ts, index.ts (checkPart)
 lib/__fixtures__/       dữ liệu mẫu cho test (không phải thông số thật)
 data/models/            mỗi model một file JSON
 scripts/validate-data.ts   Node chạy thẳng file .ts

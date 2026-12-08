@@ -3,26 +3,34 @@
   "brand": "MSI",
   "series": "Katana GF66",
   "modelCode": "11UC",
+  "sku": "11UC-676VN",
   "ram": {
     "generation": {
-      "value": null,
-      "confidence": "unverified",
-      "sourceIds": []
+      "value": "DDR4",
+      "confidence": "vendor",
+      "sourceIds": [
+        "msi-spec-11uc-1091"
+      ]
     },
     "formFactor": {
       "value": null,
       "confidence": "unverified",
-      "sourceIds": []
+      "sourceIds": [],
+      "note": "Spec sheet MSI không ghi chuẩn module. Xác minh bằng CPU-Z (tab SPD) hoặc mở nắp."
     },
     "slots": {
-      "value": null,
+      "value": 2,
       "confidence": "unverified",
-      "sourceIds": []
+      "sourceIds": [
+        "ifixit-katana-gf66"
+      ],
+      "note": "iFixit ghi 2 khe. Trang iFixit gộp nhiều đời (ghi 11UC, 12UC, 12UG nhưng mô tả 11UG), chỉ là một nguồn. Trang so sánh của MSI chặn truy cập tự động, cần mở bằng trình duyệt để đối chiếu."
     },
     "solderedGB": {
       "value": null,
       "confidence": "unverified",
-      "sourceIds": []
+      "sourceIds": [],
+      "note": "Spec sheet MSI ghi \"8GB (8G*1)\" nhưng không nói có RAM hàn hay không."
     },
     "maxPerSlotGB": {
       "value": null,
@@ -30,21 +38,28 @@
       "sourceIds": []
     },
     "maxTotalGB": {
-      "value": null,
+      "value": 64,
       "confidence": "unverified",
-      "sourceIds": []
+      "sourceIds": [
+        "ifixit-katana-gf66"
+      ],
+      "note": "iFixit ghi tối đa 64 GB. Trang iFixit gộp nhiều đời (ghi 11UC, 12UC, 12UG nhưng mô tả 11UG), chỉ là một nguồn. Cần trang MSI hoặc user manual để nâng nhãn."
     },
     "supportedSpeedMTs": {
-      "value": null,
-      "confidence": "unverified",
-      "sourceIds": []
+      "value": 3200,
+      "confidence": "vendor",
+      "sourceIds": [
+        "msi-spec-11uc-1091"
+      ],
+      "note": "MSI ghi RAM xuất xưởng \"DDR4 3200MHz\". Theo spec sheet SKU 11UC-1091 (Mỹ); chưa đọc được spec sheet của SKU 11UC-676VN (MSI chặn truy cập tự động), cấu hình xuất xưởng có thể khác."
     }
   },
   "storage": {
     "slotCount": {
       "value": null,
       "confidence": "unverified",
-      "sourceIds": []
+      "sourceIds": [],
+      "note": "Nguồn mâu thuẫn: iFixit ghi 2 khe M.2 (NVMe PCIe Gen3); trang so sánh MSI (chỉ thấy qua kết quả tìm kiếm, chưa đọc được) có vẻ ghi 1 khe cho 11UC. Cần đối chiếu trang MSI bằng trình duyệt hoặc mở nắp."
     },
     "slots": [
       {
@@ -52,17 +67,26 @@
         "sizes": {
           "value": null,
           "confidence": "unverified",
-          "sourceIds": []
+          "sourceIds": [],
+          "note": "Chưa có nguồn ghi kích thước khe."
         },
         "protocols": {
-          "value": null,
-          "confidence": "unverified",
-          "sourceIds": []
+          "value": [
+            "NVMe"
+          ],
+          "confidence": "vendor",
+          "sourceIds": [
+            "msi-spec-11uc-1091"
+          ],
+          "note": "MSI ghi SSD xuất xưởng \"512GB NVMe SSD\", giao tiếp NVMe. Chưa rõ khe có hỗ trợ SATA không."
         },
         "pcieGen": {
-          "value": null,
+          "value": 3,
           "confidence": "unverified",
-          "sourceIds": []
+          "sourceIds": [
+            "ifixit-katana-gf66"
+          ],
+          "note": "iFixit ghi PCIe Gen3. Trang iFixit gộp nhiều đời (ghi 11UC, 12UC, 12UG nhưng mô tả 11UG), chỉ là một nguồn."
         },
         "doubleSidedOk": {
           "value": null,
@@ -70,9 +94,12 @@
           "sourceIds": []
         },
         "occupiedByDefault": {
-          "value": null,
-          "confidence": "unverified",
-          "sourceIds": []
+          "value": true,
+          "confidence": "vendor",
+          "sourceIds": [
+            "msi-spec-11uc-1091"
+          ],
+          "note": "Máy xuất xưởng có SSD NVMe 512GB."
         }
       }
     ]
@@ -81,12 +108,17 @@
     "size": {
       "value": null,
       "confidence": "unverified",
-      "sourceIds": []
+      "sourceIds": [],
+      "note": "Intel ghi AX201 có hai dạng M.2 2230 và M.2 1216; chưa có nguồn cho biết máy dùng dạng nào (1216 thường hàn trên bo)."
     },
     "interface": {
-      "value": null,
-      "confidence": "unverified",
-      "sourceIds": []
+      "value": "CNVi",
+      "confidence": "vendor",
+      "sourceIds": [
+        "msi-spec-11uc-1091",
+        "intel-ax201-spec"
+      ],
+      "note": "MSI ghi card \"Intel Wi-Fi 6 AX201\"; Intel ghi AX201 dùng giao tiếp \"M.2: CNVio2\". Theo spec sheet SKU 11UC-1091 (Mỹ); chưa đọc được spec sheet của SKU 11UC-676VN (MSI chặn truy cập tự động), cấu hình xuất xưởng có thể khác."
     },
     "biosWhitelist": {
       "value": null,
@@ -94,16 +126,23 @@
       "sourceIds": []
     },
     "antennaCount": {
-      "value": null,
-      "confidence": "unverified",
-      "sourceIds": []
+      "value": 2,
+      "confidence": "vendor",
+      "sourceIds": [
+        "msi-spec-11uc-1091",
+        "intel-ax201-spec"
+      ],
+      "note": "MSI ghi \"AX201(2*2 ax)\"; Intel ghi antenna 2x2."
     }
   },
   "battery": {
     "capacityWh": {
-      "value": null,
-      "confidence": "unverified",
-      "sourceIds": []
+      "value": 53,
+      "confidence": "vendor",
+      "sourceIds": [
+        "msi-spec-11uc-1091"
+      ],
+      "note": "MSI ghi \"3 cell (53Whr)\"."
     }
   },
   "layout": [
@@ -261,10 +300,33 @@
     }
   ],
   "warrantyNotes": {
-    "value": "Chưa có dữ liệu. Cần kiểm tra chính sách bảo hành khi tự mở máy tại Việt Nam.",
+    "value": null,
     "confidence": "unverified",
-    "sourceIds": []
+    "sourceIds": [],
+    "note": "Spec sheet MSI (Mỹ) ghi \"1 year Limited warranty\". Chính sách tại Việt Nam và việc tự mở nắp lưng chưa kiểm tra."
   },
-  "sources": [],
+  "sources": [
+    {
+      "id": "msi-spec-11uc-1091",
+      "title": "MSI – Katana GF66 11UC-1091 spec sheet",
+      "kind": "vendor-doc",
+      "url": "https://storage-asset.msi.com/specSheet/us/nb/Katana%20GF66%2011UC-1091.pdf",
+      "accessedAt": "2026-12-04"
+    },
+    {
+      "id": "intel-ax201-spec",
+      "title": "Intel – Wi-Fi 6 AX201 (Gig+) Product Specifications",
+      "kind": "vendor-doc",
+      "url": "https://www.intel.com/content/www/us/en/products/sku/130293/intel-wifi-6-ax201-gig/specifications.html",
+      "accessedAt": "2026-12-04"
+    },
+    {
+      "id": "ifixit-katana-gf66",
+      "title": "iFixit – MSI Katana GF66 (trang thiết bị)",
+      "kind": "other",
+      "url": "https://www.ifixit.com/Device/MSI_Katana_GF66",
+      "accessedAt": "2026-12-04"
+    }
+  ],
   "lastUpdated": "2026-12-04"
 }

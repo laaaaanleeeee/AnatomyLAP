@@ -1,6 +1,6 @@
 import type { LaptopModel, LayoutItem } from "@/lib/types";
-import { CONFIDENCE_HINT, CONFIDENCE_LABEL } from "@/lib/confidence";
 import { factsForLayoutItem, KIND_LABEL } from "@/lib/model-view";
+import ConfidenceBadge from "./ConfidenceBadge";
 import styles from "./ComponentPanel.module.css";
 
 export default function ComponentPanel({ model, item }: { model: LaptopModel; item: LayoutItem | null }) {
@@ -24,12 +24,7 @@ export default function ComponentPanel({ model, item }: { model: LaptopModel; it
             <dt>{row.label}</dt>
             <dd>
               <span className={row.fact.value === null ? styles.missing : undefined}>{row.display}</span>{" "}
-              <span
-                className={`${styles.badge} ${styles[row.fact.confidence]}`}
-                title={CONFIDENCE_HINT[row.fact.confidence]}
-              >
-                {CONFIDENCE_LABEL[row.fact.confidence]}
-              </span>
+              <ConfidenceBadge level={row.fact.confidence} />
               {row.fact.note && <span className={styles.hint}>{row.fact.note}</span>}
               {row.fact.sourceIds.length > 0 && (
                 <span className={styles.hint}>
