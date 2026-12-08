@@ -81,7 +81,13 @@ export default function TermsPage() {
       <h2>8. Báo sai sót</h2>
       <p>
         Nếu thấy thông tin sai hoặc thiếu, hãy{" "}
-        <FeedbackLink form={REPORT_FORM}>báo cho chúng tôi</FeedbackLink>.
+        <FeedbackLink
+          form={REPORT_FORM}
+          track={{ event: "report_click", props: { model: "", place: "content-page" } }}
+        >
+          báo cho chúng tôi
+        </FeedbackLink>
+        .
       </p>
     </Prose>
   );

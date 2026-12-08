@@ -2,6 +2,7 @@
 
 import type { KeyboardEvent } from "react";
 import type { LaptopModel } from "@/lib/types";
+import { trackEvent } from "@/lib/analytics";
 import { buildDiagram, SECTION_FOR_KIND, type DiagramBlock } from "@/lib/diagram";
 import { KIND_LABEL } from "@/lib/model-view";
 import ComponentPanel from "./ComponentPanel";
@@ -70,7 +71,12 @@ export default function LayoutDiagram({ model }: { model: LaptopModel }) {
   const selectedBlock = diagram.blocks.find((b) => b.item.id === selectedId);
   const section = selected ? SECTION_FOR_KIND[selected.kind] : undefined;
   const choosable = [...diagram.blocks.filter((b) => !b.outline).map((b) => b.item), ...diagram.unplaced];
-  const toggle = (id: string) => select(selectedId === id ? null : id);
+  const toggle = (id: string, from: "diagram" | "picker") => {
+    if (selectedId === id) return select(null);
+    select(id);
+    const item = model.layout.find((l) => l.id === id);
+    if (item) trackEvent("diagram_select", { model: model.slug, kind: item.kind, from });
+  };
 
   return (
     <div className={styles.viewer}>
@@ -87,7 +93,7 @@ export default function LayoutDiagram({ model }: { model: LaptopModel }) {
                 key={b.item.id}
                 block={b}
                 selected={b.item.id === selectedId}
-                onSelect={() => toggle(b.item.id)}
+                onSelect={() => toggle(b.item.id, "diagram")}
               />
             ))}
           </svg>
@@ -111,7 +117,7 @@ export default function LayoutDiagram({ model }: { model: LaptopModel }) {
                     type="button"
                     aria-pressed={item.id === selectedId}
                     className={item.id === selectedId ? styles.chipActive : styles.chip}
-                    onClick={() => toggle(item.id)}
+                    onClick={() => toggle(item.id, "picker")}
                   >
                     {uncertain && <span aria-hidden="true">{WARN} </span>}
                     {KIND_LABEL[item.kind]}

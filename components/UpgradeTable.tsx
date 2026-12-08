@@ -6,6 +6,7 @@ import { SECTION_FOR_KIND } from "@/lib/diagram";
 import ConfidenceBadge from "./ConfidenceBadge";
 import { SelectableSection } from "./LayoutSelection";
 import SourceLinks from "./SourceLinks";
+import TrackedLink from "./TrackedLink";
 import styles from "./UpgradeTable.module.css";
 
 function summary(counts: Record<Confidence, number>): string {
@@ -32,13 +33,16 @@ function ValueCell({ row }: { row: FactRow }) {
 
 function Section({ model, section }: { model: LaptopModel; section: UpgradeSection }) {
   const headingId = `upgrade-${section.id}`;
+  const items = model.layout.filter((l) => SECTION_FOR_KIND[l.kind] === section.id);
   return (
     <SelectableSection
-      itemIds={model.layout.filter((l) => SECTION_FOR_KIND[l.kind] === section.id).map((l) => l.id)}
+      itemIds={items.map((l) => l.id)}
       className={styles.section}
       selectedClassName={styles.selected}
       buttonClassName={styles.locate}
       labelledBy={headingId}
+      model={model.slug}
+      kind={items[0]?.kind ?? null}
     >
       <h3 id={headingId}>{section.title}</h3>
       <p className={styles.summary}>{summary(section.confidenceCounts)}</p>
@@ -84,9 +88,15 @@ function Section({ model, section }: { model: LaptopModel; section: UpgradeSecti
           section.officialDocs.map((s, i) => (
             <span key={s.id}>
               {i > 0 && "; "}
-              <a href={s.url} target="_blank" rel="noreferrer">
+              <TrackedLink
+                event="official_doc_click"
+                props={{ model: model.slug, section: section.id }}
+                href={s.url}
+                target="_blank"
+                rel="noreferrer"
+              >
                 {s.title}
-              </a>
+              </TrackedLink>
             </span>
           ))
         ) : (

@@ -6,6 +6,7 @@ import ConfidenceLegend from "@/components/ConfidenceLegend";
 import LayoutDiagram from "@/components/LayoutDiagram";
 import { LayoutSelectionProvider } from "@/components/LayoutSelection";
 import SourceList from "@/components/SourceList";
+import { TrackOnMount } from "@/components/TrackedLink";
 import UpgradeTable from "@/components/UpgradeTable";
 import WarrantyNotice from "@/components/WarrantyNotice";
 import { getModel, listModels } from "@/lib/data";
@@ -45,6 +46,7 @@ export default async function ModelPage({ params }: PageProps<"/models/[slug]">)
 
   return (
     <main className={styles.page}>
+      <TrackOnMount event="model_view" props={{ model: model.slug }} />
       <header>
         <h1>{modelDisplayName(model)}</h1>
         <p className={styles.meta}>
@@ -88,6 +90,8 @@ export default async function ModelPage({ params }: PageProps<"/models/[slug]">)
           form={REPORT_FORM}
           values={{ model: reportLabel, page: `/models/${model.slug}` }}
           variant="button"
+
+          track={{ event: "report_click", props: { model: model.slug, place: "model-page" } }}
         >
           Báo thông tin sai / thiếu về máy này
         </FeedbackLink>

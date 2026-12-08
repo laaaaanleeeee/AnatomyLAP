@@ -3,6 +3,7 @@
 import { useId, useState } from "react";
 import type { LaptopModel } from "@/lib/types";
 import { checkPart, PartSchema, type CheckStatus, type CompatResult, type CompatStatus } from "@/lib/compat";
+import { trackEvent } from "@/lib/analytics";
 import ConfidenceBadge from "./ConfidenceBadge";
 import styles from "./CompatChecker.module.css";
 
@@ -124,7 +125,9 @@ export default function CompatChecker({ model }: { model: LaptopModel }) {
       return;
     }
     setErrors([]);
-    setResult(checkPart(model, parsed.data));
+    const next = checkPart(model, parsed.data);
+    setResult(next);
+    trackEvent("compat_check", { model: model.slug, part: kind, status: next.status });
   }
 
   return (
