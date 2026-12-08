@@ -2,7 +2,9 @@ import type { Confidence, LaptopModel } from "@/lib/types";
 import { CONFIDENCE_LABEL } from "@/lib/confidence";
 import { CONFIDENCE_LEVELS } from "@/lib/schema";
 import { upgradeSections, type FactRow, type UpgradeSection } from "@/lib/model-view";
+import { SECTION_FOR_KIND } from "@/lib/diagram";
 import ConfidenceBadge from "./ConfidenceBadge";
+import { SelectableSection } from "./LayoutSelection";
 import SourceLinks from "./SourceLinks";
 import styles from "./UpgradeTable.module.css";
 
@@ -31,7 +33,13 @@ function ValueCell({ row }: { row: FactRow }) {
 function Section({ model, section }: { model: LaptopModel; section: UpgradeSection }) {
   const headingId = `upgrade-${section.id}`;
   return (
-    <section className={styles.section} aria-labelledby={headingId}>
+    <SelectableSection
+      itemIds={model.layout.filter((l) => SECTION_FOR_KIND[l.kind] === section.id).map((l) => l.id)}
+      className={styles.section}
+      selectedClassName={styles.selected}
+      buttonClassName={styles.locate}
+      labelledBy={headingId}
+    >
       <h3 id={headingId}>{section.title}</h3>
       <p className={styles.summary}>{summary(section.confidenceCounts)}</p>
 
@@ -85,7 +93,7 @@ function Section({ model, section }: { model: LaptopModel; section: UpgradeSecti
           <span className={styles.missing}>chưa có tài liệu của hãng cho phần này.</span>
         )}
       </p>
-    </section>
+    </SelectableSection>
   );
 }
 

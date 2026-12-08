@@ -4,11 +4,20 @@ import ConfidenceBadge from "./ConfidenceBadge";
 import SourceLinks from "./SourceLinks";
 import styles from "./ComponentPanel.module.css";
 
-export default function ComponentPanel({ model, item }: { model: LaptopModel; item: LayoutItem | null }) {
+export default function ComponentPanel({
+  model,
+  item,
+  children,
+}: {
+  model: LaptopModel;
+  item: LayoutItem | null;
+  /** Nội dung thêm ở cuối bảng (ví dụ kích thước khối, link sang bảng nâng cấp). */
+  children?: React.ReactNode;
+}) {
   if (!item) {
     return (
       <aside className={styles.panel}>
-        <p className={styles.empty}>Bấm vào một linh kiện trong mô hình để xem thông tin.</p>
+        <p className={styles.empty}>Bấm vào một linh kiện để xem thông tin.</p>
       </aside>
     );
   }
@@ -35,6 +44,7 @@ export default function ComponentPanel({ model, item }: { model: LaptopModel; it
           </div>
         ))}
       </dl>
+      {children}
     </aside>
   );
 }

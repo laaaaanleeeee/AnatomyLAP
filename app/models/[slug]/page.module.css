@@ -34,3 +34,8 @@
   font-size: var(--text-sm);
   max-width: 70ch;
 }
+
+/* Khi cuộn tới sơ đồ từ nút trong bảng, chừa khoảng phía trên. */
+.anchor {
+  scroll-margin-top: var(--space-4);
+}

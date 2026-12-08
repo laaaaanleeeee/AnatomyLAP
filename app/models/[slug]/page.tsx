@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import CompatChecker from "@/components/CompatChecker";
 import ConfidenceLegend from "@/components/ConfidenceLegend";
-import ExplodedViewer from "@/components/ExplodedViewer";
+import LayoutDiagram from "@/components/LayoutDiagram";
+import { LayoutSelectionProvider } from "@/components/LayoutSelection";
 import SourceList from "@/components/SourceList";
 import UpgradeTable from "@/components/UpgradeTable";
 import WarrantyNotice from "@/components/WarrantyNotice";
@@ -49,27 +50,28 @@ export default async function ModelPage({ params }: PageProps<"/models/[slug]">)
         </p>
       </header>
 
-      <section aria-labelledby="upgrade">
-        <h2 id="upgrade">Máy này nâng cấp được gì?</h2>
-        <p className={styles.intro}>
-          Thông tin gắn nhãn &ldquo;Chưa xác minh&rdquo; có thể sai hoặc thiếu; đừng dựa vào đó để mua linh
-          kiện.
-        </p>
-        <div className={styles.stack}>
-          <ConfidenceLegend />
-          <UpgradeTable model={model} />
-        </div>
-      </section>
+      <LayoutSelectionProvider>
+        <section aria-labelledby="upgrade">
+          <h2 id="upgrade">Máy này nâng cấp được gì?</h2>
+          <p className={styles.intro}>
+            Thông tin gắn nhãn &ldquo;Chưa xác minh&rdquo; có thể sai hoặc thiếu; đừng dựa vào đó để mua linh
+            kiện.
+          </p>
+          <div className={styles.stack}>
+            <ConfidenceLegend />
+            <UpgradeTable model={model} />
+          </div>
+        </section>
+
+        <section id="diagram" aria-labelledby="diagram-title" className={styles.anchor}>
+          <h2 id="diagram-title">Linh kiện nằm ở đâu?</h2>
+          <LayoutDiagram model={model} />
+        </section>
+      </LayoutSelectionProvider>
 
       <WarrantyNotice model={model} />
 
       <CompatChecker model={model} />
-
-      <section aria-labelledby="viewer">
-        <h2 id="viewer">Mô hình linh kiện</h2>
-        <p className={styles.notice}>Mô hình minh họa, không phải bản vẽ kỹ thuật.</p>
-        <ExplodedViewer model={model} />
-      </section>
 
       <SourceList model={model} />
     </main>
