@@ -39,3 +39,8 @@
 .anchor {
   scroll-margin-top: var(--space-4);
 }
+
+.report {
+  border-top: 1px solid var(--line);
+  padding-top: var(--space-6);
+}

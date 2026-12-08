@@ -1,5 +1,7 @@
+import FeedbackLink from "@/components/FeedbackLink";
 import ModelSearch, { type ModelListItem } from "@/components/ModelSearch";
 import { listModels } from "@/lib/data";
+import { REQUEST_MODEL_FORM } from "@/lib/feedback";
 import { modelDisplayName } from "@/lib/model-search";
 import { formatDateVi } from "@/lib/model-view";
 import styles from "./page.module.css";
@@ -23,6 +25,9 @@ export default async function HomePage() {
         từ nguồn nào và tin cậy đến đâu.
       </p>
       <ModelSearch models={models} />
+      <p className={styles.request}>
+        Chưa có máy của bạn? <FeedbackLink form={REQUEST_MODEL_FORM}>Gửi yêu cầu thêm model</FeedbackLink>
+      </p>
     </main>
   );
 }

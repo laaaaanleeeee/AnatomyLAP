@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import CompatChecker from "@/components/CompatChecker";
+import FeedbackLink from "@/components/FeedbackLink";
 import ConfidenceLegend from "@/components/ConfidenceLegend";
 import LayoutDiagram from "@/components/LayoutDiagram";
 import { LayoutSelectionProvider } from "@/components/LayoutSelection";
@@ -8,6 +9,7 @@ import SourceList from "@/components/SourceList";
 import UpgradeTable from "@/components/UpgradeTable";
 import WarrantyNotice from "@/components/WarrantyNotice";
 import { getModel, listModels } from "@/lib/data";
+import { REPORT_FORM } from "@/lib/feedback";
 import { modelDisplayName } from "@/lib/model-search";
 import { formatDateVi } from "@/lib/model-view";
 import styles from "./page.module.css";
@@ -39,6 +41,7 @@ export default async function ModelPage({ params }: PageProps<"/models/[slug]">)
   const { slug } = await params;
   const model = await getModel(slug);
   if (!model) notFound();
+  const reportLabel = `${modelDisplayName(model)}${model.sku ? ` (SKU ${model.sku})` : ""}`;
 
   return (
     <main className={styles.page}>
@@ -46,7 +49,7 @@ export default async function ModelPage({ params }: PageProps<"/models/[slug]">)
         <h1>{modelDisplayName(model)}</h1>
         <p className={styles.meta}>
           {model.sku && <>SKU: {model.sku} · </>}Dữ liệu cập nhật ngày {formatDateVi(model.lastUpdated)} ·{" "}
-          <a href="#sources">Xem nguồn</a>
+          <a href="#sources">Xem nguồn</a> · <a href="#report">Báo thông tin sai</a>
         </p>
       </header>
 
@@ -74,6 +77,21 @@ export default async function ModelPage({ params }: PageProps<"/models/[slug]">)
       <CompatChecker model={model} />
 
       <SourceList model={model} />
+
+      <section aria-labelledby="report" className={styles.report}>
+        <h2 id="report">Thấy thông tin sai hoặc thiếu?</h2>
+        <p className={styles.intro}>
+          Báo cho chúng tôi kèm nguồn nếu có (link tài liệu hãng, ảnh chụp HWiNFO/CPU-Z). Thông số chỉ được
+          sửa sau khi đối chiếu lại với nguồn.
+        </p>
+        <FeedbackLink
+          form={REPORT_FORM}
+          values={{ model: reportLabel, page: `/models/${model.slug}` }}
+          variant="button"
+        >
+          Báo thông tin sai / thiếu về máy này
+        </FeedbackLink>
+      </section>
     </main>
   );
 }
