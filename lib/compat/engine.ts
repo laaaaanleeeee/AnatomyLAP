@@ -33,7 +33,15 @@ function toUsedFact(ref: FactRef): UsedFact {
   };
 }
 
-const lower = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
+/**
+ * Viết thường chữ cái đầu để ghép vào giữa câu ("Máy dùng DDR4" → "máy dùng DDR4"), nhưng giữ nguyên
+ * từ viết tắt và tên riêng: từ đầu tiên có chữ hoa hoặc chữ số sau ký tự đầu (RAM, SSD, PCIe, Wi-Fi, M.2).
+ */
+export function lowerFirst(s: string): string {
+  const firstWord = s.split(/\s/, 1)[0] ?? "";
+  if (/[\p{Lu}\d]/u.test(firstWord.slice(1))) return s;
+  return s.charAt(0).toLowerCase() + s.slice(1);
+}
 
 /**
  * Kiểm tra một điều kiện. `decide` chỉ được gọi khi mọi thông số trong `refs` đều có giá trị,
@@ -47,7 +55,7 @@ export function evaluate(id: string, label: string, refs: FactRef[], decide: () 
       id,
       label,
       status: "unknown",
-      reason: `Chưa có dữ liệu: ${missing.map((r) => lower(r.def.label)).join(", ")}.`,
+      reason: `Chưa có dữ liệu: ${missing.map((r) => lowerFirst(r.def.label)).join(", ")}.`,
       facts,
       hints: missing.map((r) => hintFor(r.key)),
     };
@@ -59,8 +67,8 @@ export function evaluate(id: string, label: string, refs: FactRef[], decide: () 
       id,
       label,
       status: "unknown",
-      reason: `Theo dữ liệu chưa xác minh: ${lower(decision.reason)} Cần xác minh ${unverified
-        .map((r) => lower(r.def.label))
+      reason: `Theo dữ liệu chưa xác minh: ${lowerFirst(decision.reason)} Cần xác minh ${unverified
+        .map((r) => lowerFirst(r.def.label))
         .join(", ")} trước khi kết luận.`,
       facts,
       hints: unverified.map((r) => hintFor(r.key)),
@@ -89,17 +97,17 @@ export function aggregate(checks: CheckResult[]): CompatResult {
   } else if (by("fail").length > 0) {
     status = "incompatible";
     reason = `Không lắp được: ${by("fail")
-      .map((c) => lower(c.reason))
+      .map((c) => lowerFirst(c.reason))
       .join(" ")}`;
   } else if (by("unknown").length > 0) {
     status = "unknown";
     reason = `Chưa đủ dữ liệu để kết luận (${by("unknown")
-      .map((c) => lower(c.label))
+      .map((c) => lowerFirst(c.label))
       .join(", ")}).`;
   } else if (by("caution").length > 0) {
     status = "caution";
     reason = `Lắp được, có lưu ý: ${by("caution")
-      .map((c) => lower(c.reason))
+      .map((c) => lowerFirst(c.reason))
       .join(" ")}`;
   } else {
     status = "compatible";

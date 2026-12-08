@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { makeCompatModel, setFact } from "../__fixtures__/compat-model";
 import { collectFacts } from "../schema";
 import type { LaptopModel } from "../types";
-import { lowestConfidence } from "./engine";
+import { lowerFirst, lowestConfidence } from "./engine";
 import { checkPart, PartSchema, type PartInput } from "./index";
 
 const model = makeCompatModel();
@@ -269,6 +269,62 @@ describe("dữ liệu Katana thật (data/models)", () => {
     for (const part of [RAM_OK, { ...SSD_OK, slotId: undefined }, WIFI_OK]) {
       const r = run(part, katana!);
       expect(["compatible", "caution"]).not.toContain(r.status);
+    }
+  });
+});
+
+describe("câu chữ trong lý do", () => {
+  it("lowerFirst viết thường từ thường nhưng giữ từ viết tắt và tên riêng", () => {
+    expect(lowerFirst("Máy dùng DDR4.")).toBe("máy dùng DDR4.");
+    expect(lowerFirst("Khe ssd-1 hỗ trợ NVMe.")).toBe("khe ssd-1 hỗ trợ NVMe.");
+    expect(lowerFirst("RAM hàn trên bo mạch")).toBe("RAM hàn trên bo mạch");
+    expect(lowerFirst("SSD PCIe Gen 4 sẽ chỉ chạy ở Gen 3.")).toBe("SSD PCIe Gen 4 sẽ chỉ chạy ở Gen 3.");
+    expect(lowerFirst("PCIe")).toBe("PCIe");
+    expect(lowerFirst("Wi-Fi 6")).toBe("Wi-Fi 6");
+    expect(lowerFirst("M.2 2280")).toBe("M.2 2280");
+    expect(lowerFirst("")).toBe("");
+  });
+
+  it("hồi quy: không lý do nào có từ viết tắt bị viết thường chữ đầu (rAM, sSD, pCIe)", () => {
+    const broken = /(^|[\s(:,])\p{Ll}\p{Lu}/u;
+    const model = makeCompatModel();
+    const inputs: PartInput[] = [
+      {
+        kind: "ram",
+        generation: "DDR4",
+        formFactor: "SODIMM",
+        capacityGB: 16,
+        speedMTs: 3200,
+        moduleCount: 1,
+        keepInstalled: { count: 1, totalGB: 8 },
+      },
+      {
+        kind: "ram",
+        generation: "DDR5",
+        formFactor: "SODIMM",
+        capacityGB: 64,
+        speedMTs: 4800,
+        moduleCount: 2,
+        keepInstalled: { count: 0, totalGB: 0 },
+      },
+      { kind: "ssd", size: "2280", protocol: "NVMe", pcieGen: 4, doubleSided: true },
+      { kind: "ssd", size: "2230", protocol: "SATA", doubleSided: false },
+      { kind: "wifi", size: "2230", interface: "PCIe", antennaCount: 2 },
+      { kind: "wifi", size: "1216", interface: "CNVi", antennaCount: 3 },
+    ];
+    // Chạy cả với dữ liệu đầy đủ và với từng thông số bị đổi thành null/unverified, để đi qua mọi nhánh câu chữ.
+    const variants: LaptopModel[] = [model];
+    for (const { path } of collectFacts(model)) {
+      if (path[0] === "layout" || path[0] === "warrantyNotes" || path[0] === "battery") continue;
+      variants.push(setFact(model, path, { value: null, confidence: "unverified", sourceIds: [] }));
+    }
+    for (const m of variants) {
+      for (const input of inputs) {
+        const result = checkPart(m, PartSchema.parse(input));
+        for (const text of [result.reason, ...result.checks.map((c) => c.reason)]) {
+          expect(text, text).not.toMatch(broken);
+        }
+      }
     }
   });
 });
