@@ -2,7 +2,7 @@
  * Chuẩn bị dữ liệu hiển thị: nhãn tiếng Việt cho loại linh kiện và từng thông số,
  * định dạng giá trị, và chọn các thông số tương ứng với một khối trong layout.
  */
-import type { AnyFact, LaptopModel, LayoutItem, LayoutKind } from "./types.ts";
+import type { AnyFact, Confidence, LaptopModel, LayoutItem, LayoutKind, Source } from "./types.ts";
 
 export const KIND_LABEL: Record<LayoutKind, string> = {
   "back-cover": "Nắp lưng",
@@ -107,4 +107,93 @@ export function factsForLayoutItem(model: LaptopModel, item: LayoutItem): FactRo
     fact: item.position,
   });
   return out;
+}
+
+// ---------------------------------------------------------------------------
+// Bảng "máy này nâng cấp được gì" (F3)
+// ---------------------------------------------------------------------------
+
+export const SOURCE_KIND_LABEL: Record<Source["kind"], string> = {
+  "vendor-doc": "Tài liệu hãng",
+  teardown: "Bài tháo máy",
+  video: "Video",
+  forum: "Diễn đàn",
+  "own-reading": "Đọc trên máy thật",
+  other: "Nguồn khác",
+};
+
+export type UpgradeGroup = { id: string; heading: string | null; rows: FactRow[] };
+
+export type UpgradeSection = {
+  id: "ram" | "storage" | "wifi";
+  title: string;
+  groups: UpgradeGroup[];
+  /** Tài liệu chính thức (nguồn vendor-doc có link) mà các thông số trong mục đã dùng. */
+  officialDocs: Source[];
+  /** Số thông số theo nhãn tin cậy, để tóm tắt mức độ chắc chắn của mục. */
+  confidenceCounts: Record<Confidence, number>;
+};
+
+function countConfidence(rowList: FactRow[]): Record<Confidence, number> {
+  const counts: Record<Confidence, number> = { verified: 0, vendor: 0, reference: 0, unverified: 0 };
+  for (const r of rowList) counts[r.fact.confidence] += 1;
+  return counts;
+}
+
+/** Nguồn vendor-doc có URL được các thông số trích dẫn, theo thứ tự xuất hiện, không trùng. */
+export function officialDocsFor(model: LaptopModel, rowList: FactRow[]): Source[] {
+  const sourceById = new Map(model.sources.map((s) => [s.id, s]));
+  const out: Source[] = [];
+  const seen = new Set<string>();
+  for (const r of rowList) {
+    for (const sid of r.fact.sourceIds) {
+      const s = sourceById.get(sid);
+      if (s && s.kind === "vendor-doc" && s.url && !seen.has(s.id)) {
+        seen.add(s.id);
+        out.push(s);
+      }
+    }
+  }
+  return out;
+}
+
+function section(
+  model: LaptopModel,
+  id: UpgradeSection["id"],
+  title: string,
+  groups: UpgradeGroup[]
+): UpgradeSection {
+  const all = groups.flatMap((g) => g.rows);
+  return {
+    id,
+    title,
+    groups,
+    officialDocs: officialDocsFor(model, all),
+    confidenceCounts: countConfidence(all),
+  };
+}
+
+/** Ba mục RAM, SSD M.2, Wi-Fi của bảng "nâng cấp được gì", sinh hoàn toàn từ dữ liệu model. */
+export function upgradeSections(model: LaptopModel): UpgradeSection[] {
+  const storageGroups: UpgradeGroup[] = [
+    { id: "storage", heading: null, rows: rows(model.storage, STORAGE_FIELDS, "storage") },
+    ...model.storage.slots.map((slot, i) => ({
+      id: `storage.${slot.id}`,
+      heading: `Khe M.2 thứ ${i + 1}`,
+      rows: rows(slot, M2_SLOT_FIELDS, `storage.${slot.id}`),
+    })),
+  ];
+  return [
+    section(model, "ram", "RAM", [{ id: "ram", heading: null, rows: rows(model.ram, RAM_FIELDS, "ram") }]),
+    section(model, "storage", "SSD M.2", storageGroups),
+    section(model, "wifi", "Card Wi-Fi", [
+      { id: "wifi", heading: null, rows: rows(model.wifi, WIFI_FIELDS, "wifi") },
+    ]),
+  ];
+}
+
+/** "2026-12-04" → "04/12/2026" (định dạng ngày Việt Nam). Chuỗi sai dạng giữ nguyên. */
+export function formatDateVi(isoDate: string): string {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(isoDate);
+  return m ? `${m[3]}/${m[2]}/${m[1]}` : isoDate;
 }
