@@ -1,6 +1,8 @@
 "use client";
 
 import { createContext, useContext, useMemo, useState } from "react";
+import { trackEvent } from "@/lib/analytics";
+import type { LayoutKind } from "@/lib/types";
 
 type LayoutSelection = { selectedId: string | null; select: (id: string | null) => void };
 
@@ -27,13 +29,20 @@ export function SelectableSection({
   selectedClassName,
   buttonClassName,
   labelledBy,
+  model,
+  kind,
   children,
 }: {
+  /** Id các khối layout thuộc mục này; khối đầu tiên được chọn khi bấm nút. */
   itemIds: string[];
   className: string;
   selectedClassName: string;
   buttonClassName: string;
   labelledBy: string;
+  /** Slug model, để ghi sự kiện analytics. */
+  model: string;
+  /** Loại của khối đầu tiên (null nếu mục chưa có khối nào trên sơ đồ). */
+  kind: LayoutKind | null;
   children: React.ReactNode;
 }) {
   const { selectedId, select } = useLayoutSelection();
@@ -51,6 +60,7 @@ export function SelectableSection({
           className={buttonClassName}
           onClick={() => {
             select(itemIds[0]);
+            if (kind) trackEvent("diagram_select", { model, kind, from: "table" });
             document.getElementById("diagram")?.scrollIntoView({ behavior: "smooth", block: "start" });
           }}
         >

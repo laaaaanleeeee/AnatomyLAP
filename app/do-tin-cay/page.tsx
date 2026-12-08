@@ -97,9 +97,15 @@ export default function ConfidencePage() {
 
       <h2>Thấy thông tin sai hoặc thiếu?</h2>
       <p>
-        Hãy <FeedbackLink form={REPORT_FORM}>báo cho chúng tôi</FeedbackLink>. Mỗi báo cáo được đối chiếu lại
-        với nguồn trước khi sửa dữ liệu; thông số chỉ được nâng nhãn khi có đủ nguồn theo các điều kiện ở
-        trên.
+        Hãy{" "}
+        <FeedbackLink
+          form={REPORT_FORM}
+          track={{ event: "report_click", props: { model: "", place: "content-page" } }}
+        >
+          báo cho chúng tôi
+        </FeedbackLink>
+        . Mỗi báo cáo được đối chiếu lại với nguồn trước khi sửa dữ liệu; thông số chỉ được nâng nhãn khi có
+        đủ nguồn theo các điều kiện ở trên.
       </p>
     </Prose>
   );

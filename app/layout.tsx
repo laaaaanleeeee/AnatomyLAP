@@ -37,10 +37,20 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 <Link href="/dieu-khoan">Điều khoản và miễn trừ trách nhiệm</Link>
               </li>
               <li>
-                <FeedbackLink form={REPORT_FORM}>Báo thông tin sai / thiếu</FeedbackLink>
+                <FeedbackLink
+                  form={REPORT_FORM}
+                  track={{ event: "report_click", props: { model: "", place: "footer" } }}
+                >
+                  Báo thông tin sai / thiếu
+                </FeedbackLink>
               </li>
               <li>
-                <FeedbackLink form={REQUEST_MODEL_FORM}>Muốn thêm model</FeedbackLink>
+                <FeedbackLink
+                  form={REQUEST_MODEL_FORM}
+                  track={{ event: "model_request_click", props: { place: "footer" } }}
+                >
+                  Muốn thêm model
+                </FeedbackLink>
               </li>
             </ul>
           </footer>

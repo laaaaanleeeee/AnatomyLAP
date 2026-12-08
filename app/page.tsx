@@ -26,7 +26,13 @@ export default async function HomePage() {
       </p>
       <ModelSearch models={models} />
       <p className={styles.request}>
-        Chưa có máy của bạn? <FeedbackLink form={REQUEST_MODEL_FORM}>Gửi yêu cầu thêm model</FeedbackLink>
+        Chưa có máy của bạn?{" "}
+        <FeedbackLink
+          form={REQUEST_MODEL_FORM}
+          track={{ event: "model_request_click", props: { place: "home" } }}
+        >
+          Gửi yêu cầu thêm model
+        </FeedbackLink>
       </p>
     </main>
   );
