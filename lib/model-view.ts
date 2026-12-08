@@ -17,11 +17,11 @@ export const KIND_LABEL: Record<LayoutKind, string> = {
 
 export const NO_DATA = "Chưa có dữ liệu";
 
-type FieldDef = { label: string; format?: (value: unknown) => string };
+export type FieldDef = { label: string; format?: (value: unknown) => string };
 
 const unit = (u: string) => (v: unknown) => `${String(v)} ${u}`;
 
-const RAM_FIELDS: Record<string, FieldDef> = {
+export const RAM_FIELDS: Record<string, FieldDef> = {
   generation: { label: "Thế hệ" },
   formFactor: { label: "Chuẩn" },
   slots: { label: "Số khe" },
@@ -31,11 +31,11 @@ const RAM_FIELDS: Record<string, FieldDef> = {
   supportedSpeedMTs: { label: "Tốc độ hỗ trợ", format: unit("MT/s") },
 };
 
-const STORAGE_FIELDS: Record<string, FieldDef> = {
+export const STORAGE_FIELDS: Record<string, FieldDef> = {
   slotCount: { label: "Tổng số khe M.2 của máy" },
 };
 
-const M2_SLOT_FIELDS: Record<string, FieldDef> = {
+export const M2_SLOT_FIELDS: Record<string, FieldDef> = {
   sizes: { label: "Kích thước hỗ trợ" },
   protocols: { label: "Giao thức" },
   pcieGen: { label: "Thế hệ PCIe", format: (v) => `Gen ${String(v)}` },
@@ -43,7 +43,7 @@ const M2_SLOT_FIELDS: Record<string, FieldDef> = {
   occupiedByDefault: { label: "Đang lắp sẵn SSD" },
 };
 
-const WIFI_FIELDS: Record<string, FieldDef> = {
+export const WIFI_FIELDS: Record<string, FieldDef> = {
   size: { label: "Kích thước" },
   interface: { label: "Giao tiếp" },
   biosWhitelist: { label: "Có whitelist trong BIOS" },

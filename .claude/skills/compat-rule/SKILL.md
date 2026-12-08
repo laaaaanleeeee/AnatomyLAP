@@ -28,7 +28,7 @@ Bộ quy tắc là nơi duy nhất đưa ra kết luận "lắp được". AI (F
 
 ## Quy trình
 
-1. Đọc SPEC §6.1 và code hiện có trong `lib/compat*`.
+1. Đọc SPEC §6.1 và code hiện có trong `lib/compat/`. Mọi điều kiện cần dữ liệu máy phải đi qua `evaluate()` trong `engine.ts`: hàm này thực thi bất biến 2–4 (null/unverified → unknown, nhãn thấp nhất). Không tự viết lại logic đó trong từng quy tắc. Gợi ý tự kiểm tra cho thông số mới thêm vào `hints.ts`.
 2. Đầu vào linh kiện định nghĩa bằng schema Zod (dùng chung cho form F4 và AI F9).
 3. Viết test **trước hoặc cùng lúc** với quy tắc, mỗi điều kiện ít nhất:
    - ca đạt, ca vi phạm, ca `caution` (nếu có);
