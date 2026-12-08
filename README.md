@@ -57,13 +57,16 @@ components/
   ExplodedViewer.tsx  Trình xem 3D xếp tầng (khối placeholder)
   ComponentPanel.tsx  Panel thông tin linh kiện + nhãn tin cậy
 lib/
-  types.ts            Kiểu dữ liệu (model, linh kiện, nguồn, độ tin cậy)
-  data.ts             Đọc dữ liệu từ data/models
+  schema.ts           Schema Zod của dữ liệu (nguồn sự thật duy nhất)
+  types.ts            Kiểu TypeScript sinh từ schema (z.infer)
+  validate.ts         Kiểm tra một file model, thông báo lỗi theo đường dẫn trường
+  data.ts             Đọc và kiểm tra dữ liệu từ data/models khi build
+  model-view.ts       Nhãn tiếng Việt và định dạng thông số để hiển thị
   confidence.ts       Nhãn và mô tả độ tin cậy
-  compat.ts           Khung tra cứu tương thích (giai đoạn 3)
 data/models/          Dữ liệu từng model (JSON)
 public/models/        File GLB (sau này)
-scripts/              Công cụ kiểm tra dữ liệu
+scripts/
+  validate-data.ts    npm run validate-data (Node chạy thẳng file .ts)
 docs/
   SPEC.md             Đặc tả và kế hoạch
   DATA_GUIDE.md       Hướng dẫn nhập dữ liệu

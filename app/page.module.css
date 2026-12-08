@@ -1,31 +1,10 @@
 .lede {
   color: var(--ink-soft);
   max-width: 60ch;
-  margin: 0 0 var(--space-8);
+  margin: 0 0 var(--space-6);
 }
 
-.list {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: grid;
-  gap: var(--space-3);
-}
-
-.list a {
-  display: block;
-  padding: var(--space-4);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  text-decoration: none;
-  color: var(--ink);
-}
-
-.list a:hover {
-  border-color: var(--accent);
-}
-
-.list small {
-  display: block;
-  color: var(--ink-soft);
+.request {
+  margin: var(--space-6) 0 0;
+  font-size: var(--text-sm);
 }

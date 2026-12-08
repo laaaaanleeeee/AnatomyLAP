@@ -1,0 +1,176 @@
+.viewer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: var(--space-4);
+  align-items: start;
+}
+
+.figure {
+  margin: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  padding: var(--space-3);
+  break-inside: avoid;
+}
+
+.svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  print-color-adjust: exact;
+}
+
+.empty {
+  margin: 0;
+  color: var(--ink-soft);
+  font-style: italic;
+}
+
+/* Khối linh kiện. Toạ độ SVG theo đơn vị layout; nét vẽ giữ độ dày theo px nhờ non-scaling-stroke. */
+.outline {
+  fill: none;
+  stroke: var(--ink-soft);
+  stroke-width: 1.5px;
+  vector-effect: non-scaling-stroke;
+}
+
+.block {
+  cursor: pointer;
+  outline: none;
+}
+
+.block rect {
+  fill: color-mix(in srgb, var(--surface) 80%, var(--ink-soft) 20%);
+  stroke: var(--ink-soft);
+  stroke-width: 1px;
+}
+
+.block text {
+  fill: var(--ink);
+  font-family: var(--font-sans);
+  font-weight: 600;
+  pointer-events: none;
+}
+
+.mainboard rect {
+  fill: color-mix(in srgb, var(--surface) 92%, var(--accent) 8%);
+}
+
+/* Linh kiện nâng cấp được: tô màu nhấn. */
+.ram rect,
+.ssd rect,
+.wifi rect {
+  fill: color-mix(in srgb, var(--surface) 70%, var(--accent) 30%);
+  stroke: var(--accent);
+}
+
+.uncertain rect {
+  fill-opacity: 0.55;
+  stroke: var(--conf-unverified-fg);
+  stroke-dasharray: 4 3;
+}
+
+.block:hover rect {
+  stroke-width: 2px;
+}
+
+.block:focus-visible rect {
+  stroke: var(--accent);
+  stroke-width: 3px;
+  stroke-dasharray: none;
+}
+
+.selected rect {
+  fill: color-mix(in srgb, var(--surface) 45%, var(--accent) 55%);
+  fill-opacity: 1;
+  stroke: var(--accent);
+  stroke-width: 3px;
+}
+
+.caption {
+  margin-top: var(--space-2);
+  color: var(--ink-soft);
+  font-size: var(--text-xs);
+}
+
+.picker {
+  margin-top: var(--space-3);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: baseline;
+}
+
+.pickerLabel {
+  font-size: var(--text-sm);
+  color: var(--ink-soft);
+}
+
+.picker ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.chip,
+.chipActive {
+  min-height: 36px;
+  padding: var(--space-1) var(--space-3);
+  font: inherit;
+  font-size: var(--text-sm);
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+}
+
+.chip {
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid var(--line);
+}
+
+.chipActive {
+  color: var(--paper);
+  background: var(--accent);
+  border: 1px solid var(--accent);
+}
+
+.extra {
+  margin-top: var(--space-3);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--line);
+  font-size: var(--text-sm);
+}
+
+.extra p {
+  margin: 0 0 var(--space-2);
+  color: var(--ink-soft);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 800px) {
+  .viewer {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media print {
+  .viewer {
+    grid-template-columns: 1fr;
+  }
+
+  .picker {
+    display: none;
+  }
+}

@@ -3,198 +3,330 @@
   "brand": "MSI",
   "series": "Katana GF66",
   "modelCode": "11UC",
-  "releaseYear": null,
-  "warrantyNotes": {
-    "text": "Chưa có dữ liệu. Cần kiểm tra chính sách bảo hành khi tự mở máy tại Việt Nam.",
-    "confidence": "unverified",
-    "sourceIds": []
+  "sku": "11UC-676VN",
+  "ram": {
+    "generation": {
+      "value": "DDR4",
+      "confidence": "vendor",
+      "sourceIds": [
+        "msi-spec-11uc-1091"
+      ]
+    },
+    "formFactor": {
+      "value": null,
+      "confidence": "unverified",
+      "sourceIds": [],
+      "note": "Spec sheet MSI không ghi chuẩn module. Xác minh bằng CPU-Z (tab SPD) hoặc mở nắp."
+    },
+    "slots": {
+      "value": 2,
+      "confidence": "unverified",
+      "sourceIds": [
+        "ifixit-katana-gf66"
+      ],
+      "note": "iFixit ghi 2 khe. Trang iFixit gộp nhiều đời (ghi 11UC, 12UC, 12UG nhưng mô tả 11UG), chỉ là một nguồn. Trang so sánh của MSI chặn truy cập tự động, cần mở bằng trình duyệt để đối chiếu."
+    },
+    "solderedGB": {
+      "value": null,
+      "confidence": "unverified",
+      "sourceIds": [],
+      "note": "Spec sheet MSI ghi \"8GB (8G*1)\" nhưng không nói có RAM hàn hay không."
+    },
+    "maxPerSlotGB": {
+      "value": null,
+      "confidence": "unverified",
+      "sourceIds": []
+    },
+    "maxTotalGB": {
+      "value": 64,
+      "confidence": "unverified",
+      "sourceIds": [
+        "ifixit-katana-gf66"
+      ],
+      "note": "iFixit ghi tối đa 64 GB. Trang iFixit gộp nhiều đời (ghi 11UC, 12UC, 12UG nhưng mô tả 11UG), chỉ là một nguồn. Cần trang MSI hoặc user manual để nâng nhãn."
+    },
+    "supportedSpeedMTs": {
+      "value": 3200,
+      "confidence": "vendor",
+      "sourceIds": [
+        "msi-spec-11uc-1091"
+      ],
+      "note": "MSI ghi RAM xuất xưởng \"DDR4 3200MHz\". Theo spec sheet SKU 11UC-1091 (Mỹ); chưa đọc được spec sheet của SKU 11UC-676VN (MSI chặn truy cập tự động), cấu hình xuất xưởng có thể khác."
+    }
   },
-  "components": [
+  "storage": {
+    "slotCount": {
+      "value": null,
+      "confidence": "unverified",
+      "sourceIds": [],
+      "note": "Nguồn mâu thuẫn: iFixit ghi 2 khe M.2 (NVMe PCIe Gen3); trang so sánh MSI (chỉ thấy qua kết quả tìm kiếm, chưa đọc được) có vẻ ghi 1 khe cho 11UC. Cần đối chiếu trang MSI bằng trình duyệt hoặc mở nắp."
+    },
+    "slots": [
+      {
+        "id": "ssd-1",
+        "sizes": {
+          "value": null,
+          "confidence": "unverified",
+          "sourceIds": [],
+          "note": "Chưa có nguồn ghi kích thước khe."
+        },
+        "protocols": {
+          "value": [
+            "NVMe"
+          ],
+          "confidence": "vendor",
+          "sourceIds": [
+            "msi-spec-11uc-1091"
+          ],
+          "note": "MSI ghi SSD xuất xưởng \"512GB NVMe SSD\", giao tiếp NVMe. Chưa rõ khe có hỗ trợ SATA không."
+        },
+        "pcieGen": {
+          "value": 3,
+          "confidence": "unverified",
+          "sourceIds": [
+            "ifixit-katana-gf66"
+          ],
+          "note": "iFixit ghi PCIe Gen3. Trang iFixit gộp nhiều đời (ghi 11UC, 12UC, 12UG nhưng mô tả 11UG), chỉ là một nguồn."
+        },
+        "doubleSidedOk": {
+          "value": null,
+          "confidence": "unverified",
+          "sourceIds": []
+        },
+        "occupiedByDefault": {
+          "value": true,
+          "confidence": "vendor",
+          "sourceIds": [
+            "msi-spec-11uc-1091"
+          ],
+          "note": "Máy xuất xưởng có SSD NVMe 512GB."
+        }
+      }
+    ]
+  },
+  "wifi": {
+    "size": {
+      "value": null,
+      "confidence": "unverified",
+      "sourceIds": [],
+      "note": "Intel ghi AX201 có hai dạng M.2 2230 và M.2 1216; chưa có nguồn cho biết máy dùng dạng nào (1216 thường hàn trên bo)."
+    },
+    "interface": {
+      "value": "CNVi",
+      "confidence": "vendor",
+      "sourceIds": [
+        "msi-spec-11uc-1091",
+        "intel-ax201-spec"
+      ],
+      "note": "MSI ghi card \"Intel Wi-Fi 6 AX201\"; Intel ghi AX201 dùng giao tiếp \"M.2: CNVio2\". Theo spec sheet SKU 11UC-1091 (Mỹ); chưa đọc được spec sheet của SKU 11UC-676VN (MSI chặn truy cập tự động), cấu hình xuất xưởng có thể khác."
+    },
+    "biosWhitelist": {
+      "value": null,
+      "confidence": "unverified",
+      "sourceIds": []
+    },
+    "antennaCount": {
+      "value": 2,
+      "confidence": "vendor",
+      "sourceIds": [
+        "msi-spec-11uc-1091",
+        "intel-ax201-spec"
+      ],
+      "note": "MSI ghi \"AX201(2*2 ax)\"; Intel ghi antenna 2x2."
+    }
+  },
+  "battery": {
+    "capacityWh": {
+      "value": 53,
+      "confidence": "vendor",
+      "sourceIds": [
+        "msi-spec-11uc-1091"
+      ],
+      "note": "MSI ghi \"3 cell (53Whr)\"."
+    }
+  },
+  "layout": [
     {
       "id": "back-cover",
-      "type": "back-cover",
-      "name": "Nắp lưng",
-      "node3D": "back_cover",
-      "layerOrder": 5,
-      "placeholderSize": [
+      "kind": "back-cover",
+      "position": {
+        "value": [
+          0,
+          0
+        ],
+        "confidence": "unverified",
+        "sourceIds": [],
+        "note": "Vị trí placeholder, chưa có nguồn."
+      },
+      "size": [
         3.6,
         0.08,
         2.4
       ],
-      "placeholderPosition": [
-        0,
-        0
-      ],
-      "upgradable": "unknown",
-      "specs": {},
-      "confidence": "unverified",
-      "sourceIds": [],
-      "referenceLinks": []
+      "layer": 5
     },
     {
       "id": "battery",
-      "type": "battery",
-      "name": "Pin",
-      "node3D": "battery",
-      "layerOrder": 2,
-      "placeholderSize": [
+      "kind": "battery",
+      "position": {
+        "value": [
+          0,
+          0.7
+        ],
+        "confidence": "unverified",
+        "sourceIds": [],
+        "note": "Vị trí placeholder, chưa có nguồn."
+      },
+      "size": [
         2.4,
         0.12,
         0.8
       ],
-      "placeholderPosition": [
-        0,
-        0.7
-      ],
-      "upgradable": "unknown",
-      "specs": {
-        "capacityWh": null
-      },
-      "confidence": "unverified",
-      "sourceIds": [],
-      "referenceLinks": []
+      "layer": 2
     },
     {
       "id": "mainboard",
-      "type": "mainboard",
-      "name": "Bo mạch chủ",
-      "node3D": "mainboard",
-      "layerOrder": 1,
-      "placeholderSize": [
+      "kind": "mainboard",
+      "position": {
+        "value": [
+          0,
+          0
+        ],
+        "confidence": "unverified",
+        "sourceIds": [],
+        "note": "Vị trí placeholder, chưa có nguồn."
+      },
+      "size": [
         3.2,
         0.06,
-        2.0
+        2
       ],
-      "placeholderPosition": [
-        0,
-        0
-      ],
-      "upgradable": false,
-      "specs": {},
-      "confidence": "unverified",
-      "sourceIds": [],
-      "referenceLinks": []
+      "layer": 1
     },
     {
       "id": "ram",
-      "type": "ram",
-      "name": "RAM",
-      "node3D": "ram",
-      "layerOrder": 3,
-      "placeholderSize": [
+      "kind": "ram",
+      "position": {
+        "value": [
+          0.2,
+          -0.3
+        ],
+        "confidence": "unverified",
+        "sourceIds": [],
+        "note": "Vị trí placeholder, chưa có nguồn."
+      },
+      "size": [
         0.9,
         0.06,
         0.3
       ],
-      "placeholderPosition": [
-        0.2,
-        -0.3
-      ],
-      "upgradable": "unknown",
-      "specs": {
-        "type": null,
-        "slots": null,
-        "maxCapacityGB": null,
-        "soldered": null
-      },
-      "confidence": "unverified",
-      "sourceIds": [],
-      "referenceLinks": [],
-      "notes": "Điền sau khi đọc BIOS/HWiNFO và đối chiếu tài liệu MSI."
+      "layer": 3
     },
     {
-      "id": "ssd",
-      "type": "ssd",
-      "name": "SSD M.2",
-      "node3D": "ssd",
-      "layerOrder": 3,
-      "placeholderSize": [
+      "id": "ssd-1",
+      "kind": "ssd",
+      "position": {
+        "value": [
+          -0.9,
+          -0.3
+        ],
+        "confidence": "unverified",
+        "sourceIds": [],
+        "note": "Vị trí placeholder, chưa có nguồn."
+      },
+      "size": [
         0.8,
         0.04,
         0.25
       ],
-      "placeholderPosition": [
-        -0.9,
-        -0.3
-      ],
-      "upgradable": "unknown",
-      "specs": {
-        "slots": null,
-        "formFactor": null,
-        "interface": null,
-        "pcieGen": null
-      },
-      "confidence": "unverified",
-      "sourceIds": [],
-      "referenceLinks": []
+      "layer": 3
     },
     {
       "id": "wifi",
-      "type": "wifi",
-      "name": "Card Wi-Fi",
-      "node3D": "wifi",
-      "layerOrder": 3,
-      "placeholderSize": [
+      "kind": "wifi",
+      "position": {
+        "value": [
+          -1.2,
+          0.5
+        ],
+        "confidence": "unverified",
+        "sourceIds": [],
+        "note": "Vị trí placeholder, chưa có nguồn."
+      },
+      "size": [
         0.45,
         0.03,
         0.3
       ],
-      "placeholderPosition": [
-        -1.2,
-        0.5
-      ],
-      "upgradable": "unknown",
-      "specs": {
-        "formFactor": null,
-        "standard": null
-      },
-      "confidence": "unverified",
-      "sourceIds": [],
-      "referenceLinks": []
+      "layer": 3
     },
     {
       "id": "fan",
-      "type": "fan",
-      "name": "Quạt tản nhiệt",
-      "node3D": "fan",
-      "layerOrder": 4,
-      "placeholderSize": [
+      "kind": "fan",
+      "position": {
+        "value": [
+          1.1,
+          0.3
+        ],
+        "confidence": "unverified",
+        "sourceIds": [],
+        "note": "Vị trí placeholder, chưa có nguồn."
+      },
+      "size": [
         0.8,
         0.1,
         0.8
       ],
-      "placeholderPosition": [
-        1.1,
-        0.3
-      ],
-      "upgradable": "unknown",
-      "specs": {},
-      "confidence": "unverified",
-      "sourceIds": [],
-      "referenceLinks": []
+      "layer": 4
     },
     {
       "id": "heatpipe",
-      "type": "heatpipe",
-      "name": "Ống đồng tản nhiệt",
-      "node3D": "heatpipe",
-      "layerOrder": 4,
-      "placeholderSize": [
+      "kind": "heatpipe",
+      "position": {
+        "value": [
+          0.4,
+          0.2
+        ],
+        "confidence": "unverified",
+        "sourceIds": [],
+        "note": "Vị trí placeholder, chưa có nguồn."
+      },
+      "size": [
         1.4,
         0.05,
         0.25
       ],
-      "placeholderPosition": [
-        0.4,
-        0.2
-      ],
-      "upgradable": "unknown",
-      "specs": {},
-      "confidence": "unverified",
-      "sourceIds": [],
-      "referenceLinks": []
+      "layer": 4
     }
   ],
-  "sources": [],
-  "lastUpdated": "2026-12-01"
+  "warrantyNotes": {
+    "value": null,
+    "confidence": "unverified",
+    "sourceIds": [],
+    "note": "Spec sheet MSI (Mỹ) ghi \"1 year Limited warranty\". Chính sách tại Việt Nam và việc tự mở nắp lưng chưa kiểm tra."
+  },
+  "sources": [
+    {
+      "id": "msi-spec-11uc-1091",
+      "title": "MSI – Katana GF66 11UC-1091 spec sheet",
+      "kind": "vendor-doc",
+      "url": "https://storage-asset.msi.com/specSheet/us/nb/Katana%20GF66%2011UC-1091.pdf",
+      "accessedAt": "2026-12-04"
+    },
+    {
+      "id": "intel-ax201-spec",
+      "title": "Intel – Wi-Fi 6 AX201 (Gig+) Product Specifications",
+      "kind": "vendor-doc",
+      "url": "https://www.intel.com/content/www/us/en/products/sku/130293/intel-wifi-6-ax201-gig/specifications.html",
+      "accessedAt": "2026-12-04"
+    },
+    {
+      "id": "ifixit-katana-gf66",
+      "title": "iFixit – MSI Katana GF66 (trang thiết bị)",
+      "kind": "other",
+      "url": "https://www.ifixit.com/Device/MSI_Katana_GF66",
+      "accessedAt": "2026-12-04"
+    }
+  ],
+  "lastUpdated": "2026-12-04"
 }

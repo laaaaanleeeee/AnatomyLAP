@@ -29,7 +29,7 @@ Ghi giờ công từng bước vào `docs/timelog.csv` (model, bước, số gi�
    - nguồn mâu thuẫn → ghi cả hai giá trị vào ghi chú, gắn `unverified`
 6. **Layout.** Nhập vị trí/tầng của linh kiện. Dùng kích thước chuẩn công nghiệp (JEDEC SODIMM, M.2 2280); chỉ vị trí tương đối là lấy từ nguồn. Vị trí cũng có nhãn tin cậy riêng.
 7. **Kiểm tra.** `npm run validate-data` và `npm test` phải qua. Sau đó chạy app và mở `/models/<slug>` để xem trước.
-8. **Xuất bản.** Đặt `lastUpdated` là ngày hôm nay. Commit trên nhánh: `feat(f2): add <model>` / `fix(f2): update <model> <trường>`.
+8. **Xuất bản.** Đặt `lastUpdated` là ngày hôm nay. **Không tự commit**: để thay đổi trong working tree, đề xuất commit message (`feat(f2): add <model>` / `fix(f2): update <model> <trường>`) và hỏi người dùng.
 
 ## Đặt tên file
 

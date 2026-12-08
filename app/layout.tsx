@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Analytics } from "@vercel/analytics/next";
+import FeedbackLink from "@/components/FeedbackLink";
+import { REPORT_FORM, REQUEST_MODEL_FORM } from "@/lib/feedback";
 import "./globals.css";
 import styles from "./layout.module.css";
 
 export const metadata: Metadata = {
-  title: "AnatomyLAP",
-  description: "Xem cấu tạo bên trong laptop gaming và kiểm tra tương thích linh kiện.",
+  title: { template: "%s | AnatomyLAP", default: "AnatomyLAP: laptop gaming nâng cấp được gì" },
+  description:
+    "Tra cứu laptop gaming nâng cấp được RAM, SSD M.2, card Wi-Fi nào, kèm nguồn và nhãn độ tin cậy cho từng thông số.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -18,9 +21,29 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <Link href="/" className={styles.title}>
               AnatomyLAP
             </Link>
-            <p className={styles.note}>Bản thử nghiệm. Mô hình mang tính minh họa.</p>
+            <p className={styles.note}>Bản thử nghiệm. Sơ đồ mang tính minh họa.</p>
           </header>
           {children}
+          <footer className={styles.footer}>
+            <p className={styles.disclaimer}>
+              Thông tin chỉ để tham khảo. Sơ đồ là minh họa, không phải bản vẽ kỹ thuật; kết quả kiểm tra
+              tương thích không phải lời bảo đảm. AnatomyLAP không liên kết với các hãng laptop được nhắc tới.
+            </p>
+            <ul className={styles.links}>
+              <li>
+                <Link href="/do-tin-cay">Về độ tin cậy dữ liệu</Link>
+              </li>
+              <li>
+                <Link href="/dieu-khoan">Điều khoản và miễn trừ trách nhiệm</Link>
+              </li>
+              <li>
+                <FeedbackLink form={REPORT_FORM}>Báo thông tin sai / thiếu</FeedbackLink>
+              </li>
+              <li>
+                <FeedbackLink form={REQUEST_MODEL_FORM}>Muốn thêm model</FeedbackLink>
+              </li>
+            </ul>
+          </footer>
         </div>
         {/* Vercel Web Analytics: không dùng cookie; chỉ gửi dữ liệu khi chạy trên Vercel. */}
         <Analytics />

@@ -1,0 +1,38 @@
+.wrap h2 {
+  margin: 0 0 var(--space-2);
+  font-size: var(--text-lg);
+}
+
+.warning {
+  border-left: 3px solid var(--warn);
+  padding: var(--space-2) var(--space-3);
+  margin: 0 0 var(--space-3);
+  font-size: var(--text-sm);
+  max-width: 70ch;
+}
+
+.fact {
+  margin: 0;
+}
+
+.fact dt {
+  font-size: var(--text-xs);
+  color: var(--ink-soft);
+}
+
+.fact dd {
+  margin: 0;
+}
+
+.missing {
+  color: var(--ink-soft);
+  font-style: italic;
+}
+
+.hint {
+  display: block;
+  color: var(--ink-soft);
+  font-size: var(--text-xs);
+  margin-top: var(--space-1);
+  max-width: 70ch;
+}

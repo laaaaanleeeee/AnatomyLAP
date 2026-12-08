@@ -1,0 +1,172 @@
+.wrap {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.section {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  padding: var(--space-4);
+}
+
+.selected {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+
+.locate {
+  margin-top: var(--space-3);
+  padding: var(--space-1) var(--space-3);
+  font: inherit;
+  font-size: var(--text-sm);
+  color: var(--accent);
+  background: transparent;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.section h3 {
+  margin: 0;
+  font-size: var(--text-lg);
+}
+
+.summary {
+  margin: var(--space-1) 0 var(--space-3);
+  color: var(--ink-soft);
+  font-size: var(--text-sm);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  /* Cột cố định để các bảng trong cùng trang thẳng hàng với nhau. */
+  table-layout: fixed;
+  font-size: var(--text-sm);
+  margin-bottom: var(--space-4);
+}
+
+.table caption {
+  text-align: left;
+  font-weight: 600;
+  padding: var(--space-2) 0;
+}
+
+.table th,
+.table td {
+  text-align: left;
+  vertical-align: top;
+  padding: var(--space-2) var(--space-3) var(--space-2) 0;
+  border-top: 1px solid var(--line);
+}
+
+.table thead th {
+  border-top: 0;
+  color: var(--ink-soft);
+  font-size: var(--text-xs);
+  font-weight: 600;
+}
+
+.table tbody th {
+  font-weight: 500;
+}
+
+.table thead th:nth-child(1) {
+  width: 24%;
+}
+
+.table thead th:nth-child(2) {
+  width: 38%;
+}
+
+.table thead th:nth-child(3) {
+  width: 17%;
+}
+
+.rowWarn th {
+  border-left: 3px solid var(--conf-unverified-fg);
+  padding-left: var(--space-2);
+}
+
+.value {
+  font-weight: 600;
+}
+
+.uncertain {
+  font-weight: 600;
+  color: var(--conf-unverified-fg);
+}
+
+.missing {
+  color: var(--ink-soft);
+  font-style: italic;
+}
+
+.note {
+  margin: var(--space-1) 0 0;
+  color: var(--ink-soft);
+  font-size: var(--text-xs);
+  max-width: 60ch;
+}
+
+.sources {
+  font-size: var(--text-xs);
+  overflow-wrap: anywhere;
+}
+
+.docs {
+  margin: 0;
+  font-size: var(--text-sm);
+}
+
+/* Màn hình hẹp: mỗi dòng của bảng thành một thẻ, nhãn cột hiện trước giá trị. */
+@media (max-width: 640px) {
+  .table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .table tr,
+  .table tbody th,
+  .table td {
+    display: block;
+    width: auto;
+  }
+
+  .table tbody tr {
+    border-top: 1px solid var(--line);
+    padding: var(--space-2) 0;
+  }
+
+  .table tbody th,
+  .table td {
+    border-top: 0;
+    padding: var(--space-1) 0;
+  }
+
+  .table tbody tr.rowWarn {
+    border-left: 3px solid var(--conf-unverified-fg);
+    padding-left: var(--space-2);
+  }
+
+  .rowWarn th {
+    border-left: 0;
+    padding-left: 0;
+  }
+
+  .table td::before {
+    content: attr(data-label) ": ";
+    color: var(--ink-soft);
+    font-size: var(--text-xs);
+  }
+}
+
+@media print {
+  .locate {
+    display: none;
+  }
+}

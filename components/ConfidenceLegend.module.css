@@ -1,0 +1,32 @@
+.legend {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: var(--space-3) var(--space-4);
+}
+
+.legend h2 {
+  margin: 0 0 var(--space-2);
+  font-size: var(--text-md);
+}
+
+.legend dl {
+  margin: 0;
+  display: grid;
+  gap: var(--space-2);
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.item dt {
+  margin-bottom: var(--space-1);
+}
+
+.item dd {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: var(--text-xs);
+}
+
+.more {
+  margin: var(--space-2) 0 0;
+  font-size: var(--text-xs);
+}

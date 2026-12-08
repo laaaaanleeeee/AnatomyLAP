@@ -2,18 +2,19 @@
   "name": "anatomylap",
   "version": "0.1.0",
   "private": true,
+  "type": "module",
   "description": "Mô hình 3D xếp tầng giúp hiểu cấu tạo và kiểm tra tương thích linh kiện laptop gaming",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "next typegen && tsc --noEmit",
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test": "vitest run",
     "test:watch": "vitest",
-    "validate-data": "node scripts/validate-data.mjs"
+    "validate-data": "node scripts/validate-data.ts"
   },
   "dependencies": {
     "@react-three/drei": "^10.0.0",
