@@ -112,13 +112,10 @@
       "note": "Intel ghi AX201 có hai dạng M.2 2230 và M.2 1216; chưa có nguồn cho biết máy dùng dạng nào (1216 thường hàn trên bo)."
     },
     "interface": {
-      "value": "CNVi",
-      "confidence": "vendor",
-      "sourceIds": [
-        "msi-spec-11uc-1091",
-        "intel-ax201-spec"
-      ],
-      "note": "MSI ghi card \"Intel Wi-Fi 6 AX201\"; Intel ghi AX201 dùng giao tiếp \"M.2: CNVio2\". Theo spec sheet SKU 11UC-1091 (Mỹ); chưa đọc được spec sheet của SKU 11UC-676VN (MSI chặn truy cập tự động), cấu hình xuất xưởng có thể khác."
+      "value": null,
+      "confidence": "unverified",
+      "sourceIds": [],
+      "note": "Card xuất xưởng là Intel Wi-Fi 6 AX201 (theo spec sheet MSI SKU 11UC-1091), và Intel ghi AX201 dùng giao tiếp \"M.2: CNVio2\". Đó là giao tiếp của card đang lắp, chưa cho biết khe có nhận card PCIe (ví dụ AX210) hay không. Cần tài liệu service của MSI hoặc nguồn đã lắp thử card PCIe vào đúng model."
     },
     "biosWhitelist": {
       "value": null,
@@ -328,5 +325,5 @@
       "accessedAt": "2026-12-04"
     }
   ],
-  "lastUpdated": "2026-12-04"
+  "lastUpdated": "2026-12-08"
 }

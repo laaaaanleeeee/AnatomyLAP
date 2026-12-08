@@ -17,7 +17,8 @@ const HINTS: Record<string, string> = {
   "m2.doubleSidedOk": "Mở nắp lưng xem khoảng trống dưới khe; bài teardown của model.",
   "m2.occupiedByDefault": "HWiNFO hoặc Disk Management: máy đang có bao nhiêu ổ SSD.",
   "wifi.size": "Mở nắp lưng xem card Wi-Fi, hoặc bài teardown của model.",
-  "wifi.interface": "Device Manager → Network adapters để biết tên card, rồi tra trang của hãng card.",
+  "wifi.interface":
+    "Tên card trong Device Manager chỉ cho biết card đang lắp, chưa cho biết khe nhận được card PCIe hay CNVi. Cần tài liệu service của hãng laptop, hoặc bài/video có người đã lắp thử loại card đó vào đúng model.",
   "wifi.biosWhitelist": "Forum, bài teardown của model, hoặc hỏi trung tâm bảo hành.",
   "wifi.antennaCount": 'Trang thông số (ví dụ "2x2"), hoặc mở nắp lưng đếm dây antenna.',
 };

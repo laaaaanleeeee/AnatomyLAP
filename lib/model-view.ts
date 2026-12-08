@@ -45,7 +45,7 @@ export const M2_SLOT_FIELDS: Record<string, FieldDef> = {
 
 export const WIFI_FIELDS: Record<string, FieldDef> = {
   size: { label: "Kích thước" },
-  interface: { label: "Giao tiếp" },
+  interface: { label: "Khe nhận card loại" },
   biosWhitelist: { label: "Có whitelist trong BIOS" },
   antennaCount: { label: "Số dây antenna" },
 };
